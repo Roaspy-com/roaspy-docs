@@ -1,7 +1,8 @@
 ---
 title: "Chrome extensions"
+sidebarTitle: "Overview"
 description: "See Roaspy revenue, ROAS and leads directly inside Meta Ads Manager and Google Ads."
-keywords: ["chrome extension", "ads manager", "meta ads", "google ads", "overlay", "columns"]
+keywords: ["chrome extension", "ads manager", "meta ads", "google ads", "install", "sign in"]
 ---
 
 The Roaspy extensions add Roaspy's attributed results as columns inside your ad managers, so you don't have to switch tabs.
@@ -20,7 +21,7 @@ You can also open these links from **Resources** > **Chrome Extensions** in Roas
     Open the Chrome Web Store link and click **Add to Chrome**.
   </Step>
   <Step title="Sign in">
-    Click the Roaspy icon in your browser toolbar and click **Sign In**. Sign in to Roaspy in the tab that opens, then come back.
+    Click the Roaspy icon in your browser toolbar and click **Sign In**. Sign in to Roaspy in the tab that opens, then come back. The popup updates by itself once you're signed in.
   </Step>
   <Step title="Open your ad manager">
     Open Meta Ads Manager or Google Ads. Roaspy's columns appear in the campaign, ad set and ad tables.
@@ -29,41 +30,26 @@ You can also open these links from **Resources** > **Chrome Extensions** in Roas
 
 The extension uses the same login as the Roaspy web app.
 
-## Roaspy for Meta Ads
+## Business selection
 
-### Business selection
+The Meta extension finds the Roaspy business connected to the ad account you have open. If it can't, you'll see **This ad account is not connected to Roaspy**. Click **Click to connect** and turn the account on in the [Meta Ads integration](/integrations/meta-ads).
 
-The extension finds the Roaspy business connected to the ad account you have open. If it can't, you'll see **This ad account is not connected to Roaspy**. Click **Click to connect** and turn the account on in the [Meta Ads integration](/integrations/meta-ads).
+To switch business or sign out, click your account button at the left of the Roaspy bar.
 
-### Header bar
+## The Roaspy bar
 
-The Roaspy bar at the top of Ads Manager lets you:
+In Meta Ads Manager, the Roaspy bar sits above your campaigns.
 
-- choose the attribution model: **Last Click**, **First Click** or **Scientific** with a time window
-- show or hide the overlay and the report table
-- choose **Visible Columns**: search, turn on, drag to reorder, or reset
-- clear Roaspy's cache to reload data
-
-### Columns
-
-The default columns are **Unique Leads**, **Cost Per Unique Lead**, **Unique Sales**, **Cost Per Unique Sale** and **ROAS**. You can add any Roaspy metric, including your [custom metrics](/analytics/reports#custom-metrics). See [short names in the extension](/analytics/metrics-glossary#short-names-in-the-chrome-extension).
-
-Click a count, such as sales or leads, to see the people behind it with their first and last source.
-
-### Side panel
-
-Press `Ctrl+Shift+S` (`Cmd+Shift+S` on Mac) to open your campaign analytics in Chrome's side panel.
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title="The extension says my Meta integration isn't working">
-    Your Meta connection needs to be refreshed. Click **Take Action**, or reconnect in [Meta Ads](/integrations/meta-ads).
-  </Accordion>
-  <Accordion title="The numbers look out of date">
-    Click **Clear Roaspy Cache** in the Roaspy bar, then reload the page.
-  </Accordion>
-  <Accordion title="Roaspy's numbers don't match Meta's">
-    That's expected. Meta counts conversions its own way, often including view-through and modelled conversions. Roaspy counts only results it tracked and matched to a click, using the attribution model you picked.
-  </Accordion>
-</AccordionGroup>
+| Control | What it does |
+| --- | --- |
+| Attribution | Choose the [attribution model](/extension/report-table#attribution-and-compare-mode). |
+| **Columns** | Choose which [columns](/extension/report-table#columns) to show, or apply a [column preset](/extension/report-table#column-presets). |
+| Warning icon | Lists [ads missing tracking](/extension/tracking-parameters#missing-tracking-warnings) and failed payments. |
+| Tracking parameters | Copies the [Roaspy URL parameters](/extension/tracking-parameters). |
+| Table button | Shows or hides the report table. |
+| Resize button | [Widens Meta's name column](/extension/report-table#fit-more-columns) so more Roaspy columns fit. |
+| **App Links** | **Open Dashboard**, **Platform Reports** for this business, or **Setup & Docs**. |
+| Chat | Shows or hides support chat. |
+| Settings | Theme, display options and cache. See [Settings and shortcuts](/extension/settings). |
+| Bell | Your [notifications](/extension/tracking-parameters#notifications). |
+| **Open** | Opens the Roaspy app inside Ads Manager. Click **Close** to go back. |

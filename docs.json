@@ -68,7 +68,13 @@
           },
           {
             "group": "Chrome extensions",
-            "pages": ["extension/chrome-extensions"]
+            "pages": [
+              "extension/chrome-extensions",
+              "extension/report-table",
+              "extension/tracking-parameters",
+              "extension/settings",
+              "extension/troubleshooting"
+            ]
           },
           {
             "group": "Account",
@@ -77,7 +83,8 @@
               "account/team-and-roles",
               "account/funnels-and-products",
               "account/import-from-hyros",
-              "account/billing"
+              "account/billing",
+              "account/referral-program"
             ]
           }
         ]

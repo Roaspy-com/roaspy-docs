@@ -62,6 +62,18 @@ https://yourdomain.com/offer?utm_source=newsletter&utm_medium=email&utm_campaign
 
 By default, UTM-tagged visits appear in the journey but don't receive attribution credit. To change that, turn on [Attribute UTM-tagged visits](/analytics/attribution-models#credit-for-utm-tagged-visits).
 
+### Email campaigns
+
+To link email clicks to the subscriber, add this to the links in your emails:
+
+```text
+?re=%EMAIL%&el=email
+```
+
+Replace `%EMAIL%` with your email tool's merge tag for the subscriber's email address. When someone clicks, Roaspy identifies them as that contact.
+
+If you're moving from Hyros, links that use `he=` instead of `re=` keep working.
+
 ## All supported parameters
 
 See [What gets tracked](/tracking/what-roaspy-tracks#url-parameters) for every parameter Roaspy reads, including Hyros-style parameters.
