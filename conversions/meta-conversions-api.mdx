@@ -1,0 +1,49 @@
+---
+title: "Meta Conversions API"
+description: "Send leads, calls and sales from Roaspy to your Meta pixel through the Conversions API."
+keywords: ["meta conversions api", "capi", "facebook pixel", "event match quality", "server-side"]
+---
+
+Roaspy sends your conversions to a Meta pixel through the Conversions API (CAPI). Meta then uses them to optimize and report on your ads.
+
+## Set up a pixel
+
+<Steps>
+  <Step title="Open Conversions">
+    Go to **Settings** > **Integrations** > **Meta Ads** and open the **Conversions** tab.
+  </Step>
+  <Step title="Add a pixel">
+    Click **Add pixel**, then choose your Meta Business and pixel.
+
+    To use a separate pixel for Roaspy, click **Create a new Meta Pixel** and give it a name, such as `Roaspy conversion pixel`.
+  </Step>
+  <Step title="Add events">
+    Click **Add Event Setting**. Under **Send this event for**, choose a result, such as **Unique Sale**, or choose products. Enter the **Event name** Meta should receive.
+  </Step>
+  <Step title="Set attribution">
+    Open **Attribution settings** to choose the model and whether to **Ignore organic** traffic.
+  </Step>
+  <Step title="Start sending">
+    Turn sending on for the pixel. You can stop it at any time.
+  </Step>
+</Steps>
+
+## What Roaspy sends
+
+Each event includes the details Meta uses to match it to a person. Personal details are hashed before they're sent.
+
+| Data | Fields |
+| --- | --- |
+| Hashed customer details | Email, phone, first and last name, city, state, postal code and country |
+| Other identifiers | Roaspy contact ID (`external_id`), `fbc` click ID, `fbp` browser ID, IP address and user agent |
+| Purchase details | Value, currency, order ID and products |
+
+The event ID is the order ID, or Roaspy's conversion ID, so Meta can remove duplicates.
+
+<Tip>
+  If your browser pixel already sends the same event, use a different event name for Roaspy's events. Meta can then optimize on Roaspy's events without counting the same result twice.
+</Tip>
+
+## Requirements
+
+Your Facebook user needs access to the pixel in Meta Business Settings. If a pixel doesn't appear, check its access in Meta, then reconnect the Meta integration.

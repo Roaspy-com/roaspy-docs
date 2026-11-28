@@ -1,0 +1,60 @@
+---
+title: "Form tracking"
+description: "How Roaspy captures emails, phone numbers and names from forms on your site."
+keywords: ["form tracking", "lead capture", "captured email", "identify", "clickfunnels", "gohighlevel"]
+---
+
+The Roaspy script detects forms on your pages automatically. When a visitor types their email or phone number, Roaspy links their visit, and the ad that brought them, to a contact.
+
+You don't need to configure anything. Form tracking starts as soon as the [tracking script](/tracking/install-tracking-script) is installed.
+
+## Fields Roaspy detects
+
+| Field | How it's detected |
+| --- | --- |
+| Email | `type="email"`, or a `name`, `id` or placeholder that contains "email" |
+| Phone | `type="tel"`, or a `name`, `id` or placeholder that contains "phone", "mobile" or "tel" |
+| First, last and full name | Name-like `name`, `id` or placeholder values |
+
+Roaspy stores phone numbers as digits only.
+
+## When Roaspy records the details
+
+Roaspy records form details at two moments:
+
+1. **When the visitor fills a field.** As soon as an email or phone field changes or loses focus, Roaspy records a **Captured Email** event. This counts as an early lead signal, even if the visitor never submits the form.
+2. **When the visitor submits.** Roaspy identifies the visitor and creates or updates their contact.
+
+A submit is detected when the form is submitted, or when the visitor clicks one of these:
+
+- a `<button>`, an element with `role="button"`, or `<input type="submit">`
+- a ClickFunnels button (`.elButton`, `.elBTN`, `[data-de-type=button]`)
+- a GoHighLevel submit button (`.ghl-submit-btn`)
+- a link that acts as a submit button
+
+Names are saved and sent together with the next email or phone number.
+
+## Supported page setups
+
+Form tracking works with:
+
+- forms added to the page after it loads, such as pop-ups
+- forms inside shadow DOM
+- forms inside iframes on the same domain
+
+Forms inside iframes from another domain can't be read. For embedded Typeform forms, Roaspy passes the visitor ID into the form instead. See [Typeform](/integrations/typeform).
+
+## Captured Email vs. leads
+
+**Captured Email** means the visitor typed an email but Roaspy hasn't confirmed a lead. A lead comes from a submitted form, a booking, a CRM, or your server. Reports show both, so you can compare ads that start conversations with ads that finish them.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Submissions from my form don't appear">
+    Check that the script is installed on the page that shows the form, not only on the thank-you page. If the form sits in an iframe from another domain, such as a third-party form builder, Roaspy can't read it. Connect that form builder as an [integration](/integrations/overview) instead.
+  </Accordion>
+  <Accordion title="The same person appears twice">
+    Roaspy merges records for the same person into one contact when they share an email, phone number or visitor ID. If a visitor uses two emails, they appear as two contacts until another detail links them.
+  </Accordion>
+</AccordionGroup>

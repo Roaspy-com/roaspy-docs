@@ -1,0 +1,61 @@
+---
+title: "Attribution models"
+description: "How Roaspy decides which ad gets credit for a lead or sale, and how to choose a model."
+keywords: ["attribution model", "last click", "first click", "scientific", "linear", "multi-touch", "organic"]
+---
+
+A visitor often clicks several ads before they buy. An attribution model decides which of those clicks gets the credit.
+
+You choose the model in the toolbar on the **Reports** and **Creatives** pages. Changing it only changes the view. Your data stays the same, so you can switch freely to compare.
+
+## Models
+
+| Model | Who gets credit |
+| --- | --- |
+| **Last Click** (default) | The last source the visitor clicked gets all the credit. |
+| **First Click** | The first source the visitor clicked gets all the credit. |
+| **Scientific** | Roaspy picks the first or last source, based on how quickly the visitor converted. |
+| **Linear** | Every source the visitor clicked shares the credit equally. |
+
+### Example
+
+A visitor clicks a Meta prospecting ad on Monday, a Google search ad on Wednesday, and buys for $300 on Thursday.
+
+| Model | Meta | Google |
+| --- | --- | --- |
+| Last Click | — | $300, 1 sale |
+| First Click | $300, 1 sale | — |
+| Linear | $150, 0.5 sales | $150, 0.5 sales |
+
+### Scientific
+
+Scientific has a time window: 1, 5, 10, 15 or 30 days. The default is 30. It appears in the toolbar as, for example, **Scientific (30 days)**.
+
+### Linear
+
+With Linear, sales, leads and revenue can be fractional, because credit is shared.
+
+Linear is off until you turn it on. The first time you select it, Roaspy asks you to confirm **Enable Linear Attribution Mode**. Syncing your past data can take up to an hour.
+
+You can date Linear results by the **Sale Event** or the **Click Event**. Linear isn't available on the **Creatives** page.
+
+## Which model to use
+
+- **Last Click** shows which ads close sales. It's a good default for daily decisions.
+- **First Click** shows which ads bring in new people. Use it to judge prospecting campaigns.
+- **Scientific** balances the two when your sales cycle varies.
+- **Linear** shows every ad that played a part. Use it to understand long journeys.
+
+## Credit for UTM-tagged visits
+
+By default, only paid ad clicks receive credit. Visits from emails, social posts and bio links show in the journey, but don't take credit.
+
+To change this, go to **Settings** > **General** > **Attribution** and turn on **Attribute UTM-tagged visits**. Visits from links with UTM parameters, such as ManyChat, email and bio links, can then receive credit too. The setting applies to new leads, sales and bookings.
+
+## Models for conversions sent to ad platforms
+
+The model you pick in reports doesn't affect the conversions Roaspy [sends to Meta and Google](/conversions/overview). Each pixel and ad account has its own attribution settings.
+
+## In the Chrome extension
+
+The [Chrome extension](/extension/chrome-extensions) has its own model picker with **Last Click**, **First Click** and **Scientific**.

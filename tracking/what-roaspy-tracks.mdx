@@ -1,0 +1,75 @@
+---
+title: "What the tracking script captures"
+sidebarTitle: "What gets tracked"
+description: "The sessions, page views, URL parameters and visitor details the Roaspy script collects without extra code."
+keywords: ["tracking script", "page view", "session", "utm", "fbclid", "gclid", "auto tracking"]
+---
+
+Once the script is installed, it tracks your visitors without any extra code. This page lists what it collects and when.
+
+<Info>
+  The script has no JavaScript API. You can't send purchases, leads or custom events from the browser. Send them from your [payment and CRM integrations](/integrations/overview) or from your server with the [Roaspy API](/developers/api/introduction).
+</Info>
+
+## Sessions
+
+The script starts a new session when:
+
+- the visitor has no current session,
+- the visitor has been inactive for 30 minutes, or
+- the visitor arrives with different attribution parameters, such as a new `fbclid` or `utm_campaign`.
+
+Each session stores the parameters the visitor arrived with. Roaspy uses them to credit the session to an ad, campaign or channel.
+
+## Page views
+
+The script records a page view when the page loads and whenever the URL changes. This works for single-page apps too. The script follows `history.pushState`, `history.replaceState`, back and forward navigation, and hash changes.
+
+Each page view includes:
+
+- the page URL, title and referrer
+- the browser's user agent
+- Meta's `_fbp` and `_fbc` cookies, when they exist
+- any of the [URL parameters](#url-parameters) below
+
+## URL parameters
+
+The script reads these parameters from the landing page URL.
+
+| Group | Parameters |
+| --- | --- |
+| UTM | `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` |
+| Ad click IDs | `fbclid`, `gclid`, `gbraid`, `wbraid` |
+| Meta ad IDs | `fbc_id` or `adset_id` (ad set), `r_ad_id` or `ad_id` (ad), `placement` |
+| Google ad IDs | `gc_id` or `gad_campaignid` (campaign), `r_ga_id` (ad group), `r_ad_id` (ad), `r_target_id` (target), `r_keyword` (keyword) |
+| Email links | `re` together with `el` |
+| Tracking links | `rl_platform`, `rl_account`, `rl_campaign` |
+
+<Tip>
+  If you're moving from Hyros, Roaspy also accepts Hyros-style parameters: `h_ad_id`, `h_ga_id`, `h_keyword_id`, `h_keyword`, `h_placement` and `he`. You don't need to change existing ad URLs.
+</Tip>
+
+See [URL parameters](/tracking/url-parameters) for what to add to your ads.
+
+## Visitor identity from the URL
+
+If the landing page URL has an email or phone number, the script identifies the visitor. This is how a thank-you page after a checkout or booking links the visitor to a contact.
+
+| Detail | Parameters read |
+| --- | --- |
+| Email | `email`, `e`, `user_email`, `customer_email`, `contact_email`, `billing_email`, `lead_email`, `invitee_email`, or `re` with `el` |
+| Phone | `phone`, `p`, `user_phone`, `customer_phone`, `contact_phone`, `billing_phone`, `lead_phone`, `tel`, `telephone`, `mobile`, `cell` |
+
+## Forms
+
+The script watches form fields for email addresses, phone numbers and names. See [Form tracking](/tracking/form-tracking) for how this works and which form builders it supports.
+
+## Embedded forms
+
+When your page embeds a Typeform, the script adds the visitor ID to the form's URL as `roaspy_fp`. Typeform returns it as a hidden field, so Roaspy can match the response to the visitor. See [Typeform](/integrations/typeform).
+
+## What isn't tracked
+
+- Clicks on buttons and links, other than form submissions
+- Scroll depth and time on page
+- TikTok click IDs (`ttclid`) and Microsoft Ads click IDs (`msclkid`)

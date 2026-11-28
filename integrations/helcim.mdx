@@ -1,0 +1,46 @@
+---
+title: "Helcim"
+description: "Send Helcim card transactions to Roaspy."
+keywords: ["helcim", "card payments"]
+tag: "Beta"
+---
+
+<Note>
+  The Helcim integration is in beta. If something looks wrong, [contact support](mailto:team@roaspy.com).
+</Note>
+
+Send Helcim card transactions to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect Helcim
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Helcim** and click **Create new integration**. Enter a name and your Helcim **API Key** and **Verifier Token**, then click **Submit**. Roaspy copies the webhook URL to your clipboard. You can copy it again from the **Webhook URL** column.
+  </Step>
+  <Step title="Add the webhook in Helcim">
+    In Helcim, add the Roaspy URL as a webhook for card transactions.
+  </Step>
+  <Step title="Send a test event">
+    Make a test purchase or booking. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## What Roaspy receives
+
+| Helcim event | In Roaspy |
+| --- | --- |
+| Card transaction | A purchase, updated as the transaction changes |
+
+Roaspy checks the signature of every webhook with your verifier token and rejects requests that don't match.
+
+## Matching to visitors
+
+Roaspy matches each transaction by billing email, then billing phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.

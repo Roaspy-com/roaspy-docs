@@ -1,0 +1,34 @@
+---
+title: "Typeform"
+description: "Track Typeform responses as applications and mark leads qualified or unqualified."
+keywords: ["typeform", "forms", "applications", "qualification", "hidden field", "roaspy_fp"]
+---
+
+The Typeform integration records form responses as **applications**. You can also mark each one qualified or unqualified.
+
+## Connect Typeform
+
+<Steps>
+  <Step title="Create the integration in Roaspy">
+    Go to **Settings** > **Integrations** > **Typeform**, click **Create new integration**, enter a name and click **Submit**. Roaspy copies the webhook URL.
+  </Step>
+  <Step title="Add the webhook in Typeform">
+    In Typeform, open your form, go to **Connect** > **Webhooks**, add the Roaspy URL and turn the webhook on.
+  </Step>
+  <Step title="Add the hidden field">
+    In your form, add a hidden field named `roaspy_fp`.
+  </Step>
+</Steps>
+
+## How responses are matched
+
+- **Hidden field.** When the form is embedded on a page with the [tracking script](/tracking/install-tracking-script), the script fills `roaspy_fp` with the visitor ID. Roaspy links the response to that visit, including the ad they clicked.
+- **Email.** Roaspy also reads the first email answer in the response.
+
+## Mark responses qualified
+
+Add a Typeform variable named `qualification`. Use logic to set it to `qualified` or `unqualified`. Roaspy saves the value on the response, so you can report on **Qualified Application Submitted**.
+
+## Add a response manually
+
+Open a contact on the **Leads** page and add the application from the **Events** tab.

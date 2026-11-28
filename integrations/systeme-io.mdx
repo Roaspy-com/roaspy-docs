@@ -1,0 +1,48 @@
+---
+title: "Systeme.io"
+description: "Send Systeme.io sales and cancellations to Roaspy."
+keywords: ["systeme.io", "systeme", "funnels"]
+---
+
+Send Systeme.io sales and cancellations to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect Systeme.io
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Systeme.io** and click **Create new integration**. Enter a name and click **Submit**. Roaspy copies the webhook URL to your clipboard. You can copy it again from the **Webhook URL** column.
+  </Step>
+  <Step title="Add the webhook in Systeme.io">
+    Roaspy also generates a **Webhook Secret**, shown next to the URL. In Systeme.io, add a webhook with both the URL and the secret, for new sale and sale cancelled events.
+  </Step>
+  <Step title="Send a test event">
+    Make a test purchase or booking. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## What Roaspy receives
+
+| Systeme.io event | In Roaspy |
+| --- | --- |
+| New sale | A purchase |
+| Sale cancelled | The purchase is marked refunded |
+
+Roaspy checks the signature of every request and rejects any that don't match your secret.
+
+## Matching to visitors
+
+Roaspy matches each sale by email, then phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.
+
+<Warning>
+  If you also connect the payment processor behind Systeme.io, such as Stripe, the same sale can be recorded twice. Connect only one. See [Avoid counting sales twice](/integrations/overview#avoid-counting-sales-twice).
+</Warning>
+
+For a guide with screenshots, see [Systeme.io integration](https://help.roaspy.com/en/articles/14484914-systeme-integration).

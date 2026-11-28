@@ -1,53 +1,211 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Roaspy",
+  "description": "Roaspy is an ad attribution platform that tracks every visitor from ad click to sale and shows your true ROAS.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#7F22FE",
+    "light": "#A684FF",
+    "dark": "#7F22FE"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/favicon.ico",
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png",
+    "href": "https://roaspy.com"
+  },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    }
+  },
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "index",
+              "getting-started/how-roaspy-works",
+              "getting-started/quickstart"
+            ]
+          },
+          {
+            "group": "Tracking",
+            "pages": [
+              "tracking/install-tracking-script",
+              "tracking/custom-tracking-domain",
+              "tracking/url-parameters",
+              "tracking/form-tracking",
+              "tracking/cross-domain-tracking",
+              "tracking/organic-links",
+              "tracking/what-roaspy-tracks",
+              "tracking/cookies-and-privacy"
+            ]
+          },
+          {
+            "group": "Reports and analysis",
+            "pages": [
+              "analytics/dashboard",
+              "analytics/reports",
+              "analytics/creatives",
+              "analytics/leads",
+              "analytics/attribution-models",
+              "analytics/metrics-glossary",
+              "analytics/annie"
+            ]
+          },
+          {
+            "group": "Send conversions to ads",
+            "pages": [
+              "conversions/overview",
+              "conversions/meta-conversions-api",
+              "conversions/google-ads-conversions",
+              "conversions/audiences"
+            ]
+          },
+          {
+            "group": "Chrome extensions",
+            "pages": ["extension/chrome-extensions"]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "account/organizations",
+              "account/team-and-roles",
+              "account/funnels-and-products",
+              "account/import-from-hyros",
+              "account/billing"
+            ]
+          }
         ]
+      },
+      {
+        "tab": "Integrations",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["integrations/overview"]
+          },
+          {
+            "group": "Ad platforms",
+            "pages": ["integrations/meta-ads", "integrations/google-ads"]
+          },
+          {
+            "group": "Payment processors",
+            "pages": [
+              "integrations/stripe",
+              "integrations/paypal",
+              "integrations/square",
+              "integrations/nmi",
+              "integrations/cashflows",
+              "integrations/helcim",
+              "integrations/whop",
+              "integrations/fanbasis"
+            ]
+          },
+          {
+            "group": "Stores and checkouts",
+            "pages": [
+              "integrations/shopify",
+              "integrations/woocommerce",
+              "integrations/samcart",
+              "integrations/thrivecart",
+              "integrations/plug-and-pay",
+              "integrations/rafflex"
+            ]
+          },
+          {
+            "group": "Funnels and CRMs",
+            "pages": [
+              "integrations/gohighlevel",
+              "integrations/clickfunnels",
+              "integrations/clickfunnels-2",
+              "integrations/systeme-io",
+              "integrations/kartra",
+              "integrations/hubspot"
+            ]
+          },
+          {
+            "group": "Courses",
+            "pages": ["integrations/kajabi", "integrations/teachable"]
+          },
+          {
+            "group": "Scheduling",
+            "pages": [
+              "integrations/calendly",
+              "integrations/acuity-scheduling",
+              "integrations/iclosed",
+              "integrations/oncehub",
+              "integrations/lunacal",
+              "integrations/saleskick"
+            ]
+          },
+          {
+            "group": "Forms",
+            "pages": [
+              "integrations/typeform",
+              "integrations/tally",
+              "integrations/youform",
+              "integrations/roasform"
+            ]
+          },
+          {
+            "group": "Automation",
+            "pages": ["integrations/zapier", "integrations/make"]
+          }
+        ]
+      },
+      {
+        "tab": "Developers",
+        "groups": [
+          {
+            "group": "Roaspy API",
+            "pages": [
+              "developers/api/introduction",
+              "developers/api/server-side-events",
+              "developers/outbound-webhooks"
+            ]
+          },
+          {
+            "group": "AI",
+            "pages": ["developers/mcp"]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "openapi": "developers/api/openapi.json"
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "Help center",
+          "href": "https://help.roaspy.com",
+          "icon": "life-ring"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
+          "anchor": "Product updates",
+          "href": "https://news.roaspy.com",
           "icon": "newspaper"
         }
       ]
     }
   },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
   "navbar": {
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "href": "mailto:team@roaspy.com"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "href": "https://app.roaspy.com"
     }
   },
   "contextual": {
@@ -61,12 +219,5 @@
       "cursor",
       "vscode"
     ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }

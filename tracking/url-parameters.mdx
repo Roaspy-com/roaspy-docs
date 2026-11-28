@@ -1,0 +1,67 @@
+---
+title: "Add URL parameters to your ads"
+sidebarTitle: "URL parameters"
+description: "Tag your Meta and Google ads so Roaspy can match every click to the exact ad."
+keywords: ["url parameters", "utm", "tracking template", "meta url parameters", "google ads", "fbc_id", "r_ad_id"]
+---
+
+URL parameters tell Roaspy which campaign, ad set and ad a visitor clicked. Without them, Roaspy can still see that a visit came from Meta or Google, but not from which ad.
+
+The ad platforms fill in the dynamic values, like `{{ad.id}}`, on every click.
+
+## Meta Ads
+
+Add this to the **URL parameters** field of every ad:
+
+```text
+fbc_id={{adset.id}}&r_ad_id={{ad.id}}&placement={{placement}}
+```
+
+<Steps>
+  <Step title="Open the ad">
+    In Meta Ads Manager, open the ad and scroll to **Destination**.
+  </Step>
+  <Step title="Add the parameters">
+    Under **Tracking**, paste the string into **URL parameters**.
+  </Step>
+  <Step title="Publish">
+    Repeat for every ad. To save time, select several ads and edit them together.
+  </Step>
+</Steps>
+
+<Tip>
+  In Roaspy, open **Settings** > **Integrations** > **Meta Ads** > **Insights**. It lists ads that are missing parameters, with a button to copy the string.
+</Tip>
+
+## Google Ads
+
+Add this as the **Tracking template** at the account level, so every campaign uses it:
+
+```text
+{lpurl}?gc_id={campaignid}&r_ga_id={adgroupid}&r_ad_id={creative}&r_target_id={targetId}&r_keyword={keyword}&placement={placement}
+```
+
+<Steps>
+  <Step title="Open account settings">
+    In Google Ads, go to **Admin** > **Account settings** > **Tracking**.
+  </Step>
+  <Step title="Add the tracking template">
+    Paste the string into **Tracking template** and save.
+  </Step>
+</Steps>
+
+Keep auto-tagging on in Google Ads. Roaspy also reads `gclid`, `gbraid` and `wbraid`.
+
+## Other channels
+
+For emails, SMS, social posts and bio links, use standard UTM parameters, or create an [organic tracking link](/tracking/organic-links):
+
+```text
+https://yourdomain.com/offer?utm_source=newsletter&utm_medium=email&utm_campaign=black-friday
+```
+
+By default, UTM-tagged visits appear in the journey but don't receive attribution credit. To change that, turn on [Attribute UTM-tagged visits](/analytics/attribution-models#credit-for-utm-tagged-visits).
+
+## All supported parameters
+
+See [What gets tracked](/tracking/what-roaspy-tracks#url-parameters) for every parameter Roaspy reads, including Hyros-style parameters.

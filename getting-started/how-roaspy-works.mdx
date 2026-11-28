@@ -1,0 +1,60 @@
+---
+title: "How Roaspy works"
+description: "How Roaspy tracks visitors, matches them to sales and credits the right ad."
+keywords: ["how it works", "attribution", "first-party tracking", "contact", "journey"]
+---
+
+Roaspy connects three kinds of data: the ads people click, what they do on your site, and the sales and bookings they make.
+
+```mermaid
+flowchart LR
+  A[Ad click] --> B[Your site<br/>Roaspy script]
+  B --> C[Contact<br/>email or phone]
+  D[Payments, stores,<br/>CRMs, booking tools] --> C
+  C --> E[Attribution]
+  F[Ad spend from<br/>Meta and Google] --> E
+  E --> G[Reports, extension,<br/>conversions sent to ads]
+```
+
+## 1. Track the visit
+
+The [tracking script](/tracking/install-tracking-script) runs on your site. When someone lands from an ad, it records the visit along with the ad's [URL parameters](/tracking/url-parameters) and click IDs, such as `fbclid` and `gclid`.
+
+Run the script from your own [tracking domain](/tracking/custom-tracking-domain), such as `roaspy.yourdomain.com`. Safari and most ad blockers then treat it as part of your site and don't block it.
+
+## 2. Identify the visitor
+
+When the visitor enters an email or phone number in a form, Roaspy creates a **contact** and links their earlier visits to it. See [Form tracking](/tracking/form-tracking).
+
+A contact can have many visits on many devices. Roaspy merges records that share an email, phone number or visitor ID.
+
+## 3. Receive the sale
+
+Your [integrations](/integrations/overview) send purchases, refunds, bookings and form responses to Roaspy. You can also send them with the [API](/developers/api/server-side-events). Roaspy matches each one to a contact by email or phone.
+
+## 4. Pull ad spend
+
+Roaspy syncs campaigns, ad sets, ads and spend from [Meta Ads](/integrations/meta-ads) and [Google Ads](/integrations/google-ads). The connection is read-only, so Roaspy can't change your ads.
+
+## 5. Give credit
+
+Roaspy looks at every ad click in the contact's journey. It credits the lead or sale to one of them using the [attribution model](/analytics/attribution-models) you choose. Then it calculates revenue, profit, ROAS and cost per result for each ad.
+
+By default, only paid ad clicks receive credit. To let visits from UTM-tagged links, such as emails and bio links, receive credit too, turn on [Attribute UTM-tagged visits](/analytics/attribution-models#credit-for-utm-tagged-visits).
+
+## 6. Use the results
+
+- See the numbers on your [dashboard](/analytics/dashboard) and in [reports](/analytics/reports).
+- See them inside Ads Manager with the [Chrome extensions](/extension/chrome-extensions).
+- [Send conversions back](/conversions/overview) to Meta and Google, so their algorithms optimize for real sales.
+
+## Key terms
+
+| Term | Meaning |
+| --- | --- |
+| Organization | Your company or agency account. It holds billing and can contain many businesses. |
+| Business | One brand you track. Each has its own script, integrations, data and settings. |
+| Contact | A person Roaspy has identified by email or phone. Shown on the **Leads** page. |
+| Journey | The timeline of a contact's visits, clicks, leads, bookings and purchases. |
+| Captured Email | A visitor typed an email into a form but hasn't submitted it yet. |
+| Unique | Counts each person once. For example, **Unique Sales** counts buyers, not orders. |

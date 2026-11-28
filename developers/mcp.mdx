@@ -1,0 +1,106 @@
+---
+title: "Roaspy MCP server"
+sidebarTitle: "MCP server"
+description: "Connect Claude, Cursor or ChatGPT to Roaspy and ask about your revenue, ROAS, leads and campaigns."
+keywords: ["mcp", "model context protocol", "claude", "chatgpt", "cursor", "ai", "connector"]
+tag: "Beta"
+---
+
+<Warning>
+  Roaspy MCP is in beta. Tools may change, and you may run into issues. If something doesn't work, [contact support](mailto:team@roaspy.com).
+</Warning>
+
+The Roaspy MCP server connects AI assistants to your Roaspy data with the [Model Context Protocol](https://modelcontextprotocol.io). Once it's connected, you can ask questions such as:
+
+- "What was my ROAS on Meta last week?"
+- "Which ad creatives made the most revenue this month?"
+- "Show me the journey for jane@example.com."
+
+The assistant can also build Meta ads based on what has converted for your business.
+
+## Connect your AI client
+
+The server address is:
+
+```text
+https://mcp.roaspy.com/mcp
+```
+
+<Tabs>
+  <Tab title="Claude (web and desktop)">
+    1. In Claude, open **Settings** > **Connectors**.
+    2. Click **Add custom connector**.
+    3. Paste `https://mcp.roaspy.com/mcp` and save.
+    4. Click **Connect** and sign in to Roaspy.
+  </Tab>
+  <Tab title="Cursor and other clients">
+    Add Roaspy to your client's MCP configuration:
+
+    ```json mcp.json
+    {
+      "mcpServers": {
+        "roaspy": {
+          "type": "http",
+          "url": "https://mcp.roaspy.com/mcp"
+        }
+      }
+    }
+    ```
+
+    The client opens a Roaspy sign-in page the first time it connects.
+  </Tab>
+</Tabs>
+
+You sign in with your Roaspy account. There's no API key to copy, and the server never sees your password.
+
+## Choose a business
+
+Every tool needs a business ID (it starts with `bus_`). At the start of a conversation, the assistant lists the businesses you belong to and asks you to pick one.
+
+<Tip>
+  To skip that step, include your business ID in your first message, for example: "Business ID: bus_xxxxxxxx. How did my campaigns do yesterday?"
+</Tip>
+
+You can only reach businesses your Roaspy account is a member of.
+
+## What the assistant can do
+
+| Area | What it can do |
+| --- | --- |
+| Analytics | Revenue, cost, ROAS, sales, leads, AOV and LTV totals, with daily trends and funnel performance. |
+| Reports | Attributed sales, leads and bookings by platform, ad account, campaign, ad set or ad. |
+| Creatives | Revenue, ROAS, spend, CTR and CPC per creative, and your top-earning images and videos. |
+| Campaign patterns | Your best campaigns and audiences, and the naming conventions of ads that converted. |
+| Contacts | Search contacts and view their details, journeys and purchases. Create contacts and change their status. |
+| Purchases | Record or refund a purchase. |
+| Tracking | List and manage tracking links. List tracking domains and the install script. |
+| Custom metrics | List, create, update and delete custom metrics. |
+| Funnels and products | List funnels, funnel views and products. |
+| Integrations | List your integrations and recent conversion events. |
+| Billing | View subscriptions, invoices and usage. |
+| Business | View business details and change the name, timezone or currency. |
+
+## Create Meta ads
+
+The assistant can create a single-image Meta ad: the campaign, ad set, creative and ad. It looks at what converted in Roaspy first, then proposes a plan.
+
+You confirm twice:
+
+1. You approve the plan. The assistant creates everything **paused**.
+2. You approve publishing. The assistant turns the ad on only if the daily budget saved in Meta matches the budget you approved.
+
+You can ask for a preview link before publishing.
+
+### Requirements
+
+- Meta is connected in Roaspy with these permissions: `ads_management`, `ads_read`, `pages_show_list`, `pages_read_engagement` and `pages_manage_ads`.
+- Your Facebook user has the **Advertise** or **Manage** role on the ad account and the Page.
+- The ad account has a payment method.
+
+Budgets are in your ad account's currency and in normal units: `20` means 20 USD. Roaspy doesn't cap budgets, so check the amount before you confirm. Lifetime budgets aren't supported.
+
+## Security
+
+- Connect Roaspy only in AI clients you trust.
+- Be careful with prompts that include content from others, such as pasted emails or web pages. They can try to make the assistant take actions you didn't ask for.
+- To revoke access, remove the connector from your AI client or sign out of Roaspy.

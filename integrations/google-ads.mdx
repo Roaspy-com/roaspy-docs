@@ -1,0 +1,50 @@
+---
+title: "Google Ads"
+description: "Connect Google Ads to see revenue and ROAS for every campaign, ad group and ad."
+keywords: ["google ads", "adwords", "mcc", "manager account", "connect google", "gclid"]
+---
+
+Connecting Google Ads brings your campaigns, ad groups, ads and daily spend into Roaspy. Manager (MCC) accounts are supported.
+
+## Connect Google Ads
+
+<Steps>
+  <Step title="Open the integration">
+    Go to **Settings** > **Integrations** and select **Google Ads**.
+  </Step>
+  <Step title="Sign in with Google">
+    Sign in with the Google account that has access to your ad accounts, and approve access.
+  </Step>
+  <Step title="Choose your ad accounts">
+    On the **Ad accounts** tab, choose the accounts Roaspy should track.
+  </Step>
+</Steps>
+
+Campaign data starts syncing within 5 minutes.
+
+## Add the tracking template
+
+Add this as the account-level **Tracking template** in Google Ads:
+
+```text
+{lpurl}?gc_id={campaignid}&r_ga_id={adgroupid}&r_ad_id={creative}&r_target_id={targetId}&r_keyword={keyword}&placement={placement}
+```
+
+Keep auto-tagging turned on, so clicks also carry `gclid`. See [URL parameters](/tracking/url-parameters).
+
+## What Roaspy syncs
+
+| Data | Details |
+| --- | --- |
+| Structure | Ad accounts, campaigns, ad groups, ads and assets |
+| Daily metrics | Impressions, clicks, cost, CTR and average CPC |
+
+In Roaspy reports, Google ad groups appear on the **Ad Sets** tab.
+
+## Tabs
+
+| Tab | What it's for |
+| --- | --- |
+| **Ad accounts** | Choose which accounts Roaspy tracks. |
+| **Conversions** | Upload conversions to Google. See [Google Ads conversions](/conversions/google-ads-conversions). |
+| **Audience** | Build audiences from your leads and buyers. See [Audiences](/conversions/audiences). |

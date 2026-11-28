@@ -1,0 +1,39 @@
+---
+title: "Organic tracking links"
+sidebarTitle: "Organic links"
+description: "Create short links for social posts, bios and emails, and see which ones bring in leads and sales."
+keywords: ["tracking links", "organic", "short links", "social media", "bio link", "instagram", "youtube"]
+---
+
+Organic tracking links are short links that redirect to your site and tag the visit with where it came from. Use them in social posts, profile bios, YouTube descriptions, podcasts and emails.
+
+## Create a link
+
+<Steps>
+  <Step title="Open Organic Links">
+    Go to **Settings** > **Organic Links** and click **Create tracking link**.
+  </Step>
+  <Step title="Fill in the details">
+    | Field | Example |
+    | --- | --- |
+    | **Tracking URL** | `roaspy.yourdomain.com/spring-reel` |
+    | **Destination URL** | `https://yourdomain.com/webinar` |
+    | **Platform** | Instagram |
+    | **Account Name** | @yourbrand |
+    | **Post Name** | Spring reel |
+    | **Post URL** (optional) | A link to the post, for your reference |
+  </Step>
+  <Step title="Share the link">
+    Copy the tracking URL and use it in your post.
+  </Step>
+</Steps>
+
+When someone clicks the link, Roaspy redirects them to the destination and adds `rl_platform`, `rl_account` and `rl_campaign` to the URL. The [tracking script](/tracking/install-tracking-script) records those values with the visit.
+
+Links use your [custom tracking domain](/tracking/custom-tracking-domain) when you have one. Otherwise they use `t.roaspy.com`.
+
+## See results
+
+Organic visits appear in each contact's journey. Filter the links table by platform or account.
+
+To let organic links receive attribution credit in reports, turn on [Attribute UTM-tagged visits](/analytics/attribution-models#credit-for-utm-tagged-visits).

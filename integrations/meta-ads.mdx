@@ -1,0 +1,70 @@
+---
+title: "Meta Ads"
+description: "Connect Facebook and Instagram ads to see revenue and ROAS for every campaign, ad set and ad."
+keywords: ["meta", "facebook ads", "instagram ads", "ads manager", "connect meta", "ad account"]
+---
+
+Connecting Meta Ads brings your campaigns, ad sets, ads, creatives and daily spend into Roaspy. Roaspy combines them with your sales to show real ROAS.
+
+## Before you start
+
+- You need a Facebook user with access to the ad accounts you want to track.
+- Install the [tracking script](/tracking/install-tracking-script) so Roaspy can see who clicked your ads.
+
+## Connect Meta Ads
+
+<Steps>
+  <Step title="Open the integration">
+    Go to **Settings** > **Integrations** and select **Meta Ads**.
+  </Step>
+  <Step title="Sign in with Facebook">
+    Click **Continue with Facebook** and approve the permissions Roaspy asks for.
+  </Step>
+  <Step title="Turn on your ad accounts">
+    On the **Ad Accounts** tab, turn on **Active** for each account you want to track.
+  </Step>
+</Steps>
+
+Campaign data starts syncing within 5 minutes.
+
+## Add URL parameters
+
+Add this to the **URL parameters** field of every ad, so Roaspy knows which ad each visitor clicked:
+
+```text
+fbc_id={{adset.id}}&r_ad_id={{ad.id}}&placement={{placement}}
+```
+
+See [URL parameters](/tracking/url-parameters) for step-by-step instructions.
+
+## What Roaspy syncs
+
+| Data | Details |
+| --- | --- |
+| Structure | Ad accounts, campaigns, ad sets, ads and creatives |
+| Daily metrics | Impressions, clicks, link clicks, spend, CTR, CPC and CPM |
+| Pixels | Used for the [Conversions API](/conversions/meta-conversions-api) |
+| Audiences | Custom audiences Roaspy creates for you |
+
+## Tabs
+
+| Tab | What it's for |
+| --- | --- |
+| **Ad Accounts** | Choose which ad accounts Roaspy tracks. |
+| **Conversions** | Send conversions back to Meta. See [Meta Conversions API](/conversions/meta-conversions-api). |
+| **Audience** | Build custom audiences from your leads and buyers. See [Audiences](/conversions/audiences). |
+| **Insights** | Find ads that are missing URL parameters, copy the parameters, and open the ad in Ads Manager. |
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="An ad account is missing">
+    Your Facebook user must have access to the ad account in Meta Business Settings. Add the access, then reconnect on the **Ad Accounts** tab with **Update Facebook Integration**.
+  </Accordion>
+  <Accordion title="The integration stopped working">
+    Meta access tokens can expire, for example after a password change. Reconnect with **Update Facebook Integration**. The Chrome extension also shows **Your meta ads integration is not working** when this happens.
+  </Accordion>
+  <Accordion title="Sales show under the platform but not under a specific ad">
+    The ad is probably missing URL parameters. Check the **Insights** tab.
+  </Accordion>
+</AccordionGroup>

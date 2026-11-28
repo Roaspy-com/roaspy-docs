@@ -1,0 +1,65 @@
+---
+title: "GoHighLevel"
+description: "Track GoHighLevel orders, opportunities, appointments and lead qualification."
+keywords: ["gohighlevel", "ghl", "highlevel", "crm", "appointments", "opportunities", "workflow webhook"]
+---
+
+GoHighLevel connects in two ways. Use the app for everything, and add a workflow webhook only for refunds and surveys.
+
+## Connect the GoHighLevel app
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **GoHighLevel**, open the **OAuth** tab and click **Create new integration**.
+  </Step>
+  <Step title="Install the app">
+    Sign in to GoHighLevel, choose your sub-account (location) and install the Roaspy app.
+  </Step>
+  <Step title="Choose calendars">
+    On the integration's **Events** page, turn on **Enabled** for each calendar whose appointments Roaspy should track.
+  </Step>
+</Steps>
+
+### What Roaspy receives
+
+| GoHighLevel event | In Roaspy |
+| --- | --- |
+| Order created or status changed | A purchase |
+| Opportunity marked **won** | A purchase for the opportunity's value |
+| Opportunity moved out of **won** | The purchase is marked refunded |
+| Appointment created, updated or deleted | A booking, with its status |
+| Contact tagged `qualified` or `qualified lead` | The lead is marked qualified |
+| Contact tagged `disqualified` or `disqualified lead` | The lead is marked unqualified |
+
+<Note>
+  Won opportunities are recorded in US dollars.
+</Note>
+
+## Add a workflow webhook for refunds and surveys
+
+The webhook is only for **refunds** and **surveys**. Use the app for everything else.
+
+<Steps>
+  <Step title="Create the webhook integration">
+    On the **Webhook** tab, click **Create new integration** and copy the webhook URL.
+  </Step>
+  <Step title="Add a webhook action to a workflow">
+    In GoHighLevel, create a workflow with the trigger you want, such as **Survey Submitted**. Add a **Webhook** action that posts to the Roaspy URL.
+  </Step>
+  <Step title="Add the event type">
+    In the webhook's custom data, add `eventType` with one of these values:
+
+    | `eventType` | What it does | Extra custom data |
+    | --- | --- | --- |
+    | `survey_submit` | Records a form response for the contact. | None |
+    | `refund_success` | Refunds a purchase. | `transactionId` (required), `refundAmount`, `refundId`, `currencyCode` |
+  </Step>
+</Steps>
+
+For `refund_success`, the GoHighLevel app must also be connected for the same sub-account. Roaspy looks up the order with it.
+
+## Install the tracking script
+
+Add the [tracking script](/tracking/install-tracking-script) to your funnels and websites in GoHighLevel, in the **Tracking code** > **Header** setting. Roaspy detects GoHighLevel form submit buttons automatically.
+
+For a guide with screenshots, see [Integrating GoHighLevel with Roaspy](https://help.roaspy.com/en/articles/14089624-integrating-with-ghl-roaspy).

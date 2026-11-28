@@ -1,0 +1,125 @@
+---
+title: "Outbound webhooks"
+description: "Send attributed leads, purchases and bookings to Zapier, Make or your own endpoint in real time."
+keywords: ["outbound webhooks", "webhook", "events", "signature", "hmac", "lead captured", "purchase attributed"]
+---
+
+Outbound webhooks send an HTTP `POST` to your URL each time Roaspy attributes a lead, purchase or booking. Each event includes the contact and the ad that brought them.
+
+## Create a webhook
+
+<Steps>
+  <Step title="Open Webhooks">
+    In Roaspy, go to **Settings** > **General** > **Webhooks**.
+  </Step>
+  <Step title="Add the endpoint">
+    Enter a **Name**, the **Webhook URL** and the **Event Types** you want. Add a **Signing Secret** if you want to verify requests.
+  </Step>
+  <Step title="Check deliveries">
+    Each webhook has a delivery log with the response status of every request.
+  </Step>
+</Steps>
+
+## Event types
+
+| Event | Name in Roaspy | Sent when |
+| --- | --- | --- |
+| `lead.captured` | Lead Captured | A visitor types an email into a form. |
+| `lead.opted_in` | Lead Opted In | A visitor becomes a lead. |
+| `purchase.attributed` | Purchase Attributed | A purchase is credited to its source. |
+| `booking.attributed` | Booking Attributed | A booking is credited to its source. |
+
+## Request format
+
+Every request has these headers:
+
+| Header | Value |
+| --- | --- |
+| `Content-Type` | `application/json` |
+| `X-Roaspy-Event` | The event type, such as `purchase.attributed`. |
+| `X-Roaspy-Signature` | Only if you set a signing secret. See [Verify requests](#verify-requests). |
+
+The body looks like this:
+
+```json purchase.attributed
+{
+  "eventId": "evt_xxxxxxxx",
+  "eventType": "purchase.attributed",
+  "timestamp": "2026-11-28T14:03:11.000Z",
+  "data": {
+    "contactId": "con_xxxxxxxx",
+    "contactEmail": "jane@example.com",
+    "contactFirstName": "Jane",
+    "contactLastName": "Doe",
+    "contactPhone": "15551234567",
+    "isOrganic": false,
+    "firstTouchPlatform": "meta_ads",
+    "lastTouchPlatform": "google_ads",
+    "firstTouchCampaignName": "Prospecting - Broad",
+    "lastTouchCampaignName": "Brand search",
+    "journeyDurationInDays": 4,
+    "attributionPurchaseId": "...",
+    "purchaseId": "...",
+    "purchaseAmount": 4900,
+    "purchaseCurrency": "USD",
+    "purchaseStatus": "paid",
+    "purchaseDate": "2026-11-28T14:02:55.000Z",
+    "orderId": "order_1042",
+    "products": [{ "id": "course-basic", "name": "Basic course", "price": 49 }]
+  }
+}
+```
+
+### Fields in every event
+
+| Field | Description |
+| --- | --- |
+| `contactId`, `contactEmail`, `contactFirstName`, `contactLastName`, `contactPhone` | The contact. Missing values are empty strings. |
+| `isOrganic` | `true` if no ad click is credited. |
+| `firstTouchPlatform`, `lastTouchPlatform` | The platform of the first and last credited touch. |
+| `firstTouchCampaignName`, `lastTouchCampaignName` | The campaign names of those touches. |
+| `journeyDurationInDays` | Days from the first touch to this event. |
+
+### Extra fields by event
+
+| Event | Fields |
+| --- | --- |
+| `purchase.attributed` | `attributionPurchaseId`, `purchaseId`, `purchaseAmount` (in cents), `purchaseCurrency`, `purchaseStatus`, `purchaseDate`, `orderId`, `products` |
+| `lead.captured`, `lead.opted_in` | `attributionContactId`, `stage`, `contactCreatedAt` |
+| `booking.attributed` | `attributionBookingId`, `bookingId`, `bookingName`, `bookingStatus`, `bookingDate` |
+
+## Respond quickly
+
+Return a `2xx` status within 10 seconds. Roaspy stops waiting after 10 seconds and logs the delivery as failed. Do slow work after you respond.
+
+Use `eventId` to ignore an event you've already handled.
+
+## Verify requests
+
+If you set a signing secret, `X-Roaspy-Signature` is the hex HMAC-SHA256 of the raw request body, using your secret as the key. Compute it from the raw body before parsing the JSON.
+
+<CodeGroup>
+
+```javascript Node.js
+import crypto from "node:crypto";
+
+function isValidRoaspySignature(rawBody, signature, secret) {
+  const expected = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+  return (
+    typeof signature === "string" &&
+    signature.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))
+  );
+}
+```
+
+```python Python
+import hashlib
+import hmac
+
+def is_valid_roaspy_signature(raw_body: bytes, signature: str, secret: str) -> bool:
+    expected = hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature or "")
+```
+
+</CodeGroup>

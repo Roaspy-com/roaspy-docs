@@ -1,0 +1,76 @@
+---
+title: "Set up a custom tracking domain"
+sidebarTitle: "Custom tracking domain"
+description: "Serve the Roaspy script from your own subdomain so browsers and ad blockers don't block it."
+keywords: ["custom domain", "tracking domain", "cname", "dns", "first-party", "ad blocker", "safari"]
+---
+
+A custom tracking domain, such as `roaspy.yourdomain.com`, serves the Roaspy script from your own domain. Safari's tracking prevention and most ad blockers treat it as part of your site, so you lose less data.
+
+## Before you start
+
+- You need access to your domain's DNS settings, for example in Cloudflare, GoDaddy or Namecheap.
+- If your funnel runs only on a hosted checkout domain, such as SamCart, Shopify (`myshopify.com`), ThriveCart, Unbounce or systeme.io, you can't add that domain and don't need a custom domain.
+
+## Add the domain
+
+<Steps>
+  <Step title="Open Domain Setup">
+    In Roaspy, go to **Settings** > **Domain Setup** and click **Add new domain**.
+  </Step>
+  <Step title="Enter the subdomain and your domain">
+    - **Subdomain**: Roaspy suggests `roaspy`. You can change it.
+    - **Website domain**: your root domain, such as `yourdomain.com`.
+
+    <Tip>
+      Avoid words like `track` or `analytics` in the subdomain. Ad blockers often block them.
+    </Tip>
+  </Step>
+  <Step title="Add the CNAME record">
+    Roaspy shows one DNS record. Add it with your DNS provider:
+
+    | Type | Name | Target |
+    | --- | --- | --- |
+    | `CNAME` | `roaspy` (your subdomain) | `edge.roaspy.com` |
+
+    Roaspy detects your DNS provider and uses the field names your provider shows.
+  </Step>
+  <Step title="Wait for verification">
+    Roaspy checks the record automatically. Most domains become active within 10 minutes. DNS changes can take up to 48 hours.
+  </Step>
+  <Step title="Update your script">
+    In **Tracking Domains**, select the new domain and copy the snippet again. Replace the old snippet on your site. See [Install the tracking script](/tracking/install-tracking-script).
+  </Step>
+</Steps>
+
+## Provider notes
+
+| Provider | What to enter |
+| --- | --- |
+| Cloudflare | Set **Proxy status** to **DNS only** (grey cloud). Proxied mode breaks tracking. |
+| GoDaddy | **Name** and **Value**. |
+| Namecheap | **Host** and **Value**. |
+| Bluehost | **Host Record** and **Points To**. |
+| Porkbun | **Host** and **Answer**. |
+| Amazon Route 53 | **Record type**, **Record name** and **Value**. |
+| Gandi | Add a trailing dot to the target: `edge.roaspy.com.` |
+
+In most providers, enter only the subdomain (`roaspy`) as the name, not the full `roaspy.yourdomain.com`.
+
+## Tracking links on your domain
+
+Once your domain is active, [organic tracking links](/tracking/organic-links) can use it too, for example `roaspy.yourdomain.com/summer-sale`.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My domain stays pending">
+    - Check that the record type is `CNAME`, not `A` or `TXT`.
+    - Check that the name is only the subdomain. Some providers add your domain automatically, which creates `roaspy.yourdomain.com.yourdomain.com`.
+    - In Cloudflare, make sure the proxy is off.
+    - Wait up to 48 hours for DNS to update.
+  </Accordion>
+  <Accordion title="Do I need a different domain for each website?">
+    Add a tracking domain for each root domain where visitors land. Subdomains of the same root domain can share one.
+  </Accordion>
+</AccordionGroup>

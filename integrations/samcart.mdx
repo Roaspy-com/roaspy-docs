@@ -1,0 +1,49 @@
+---
+title: "SamCart"
+description: "Send SamCart orders, subscription payments and refunds to Roaspy."
+keywords: ["samcart", "checkout", "subscriptions"]
+---
+
+Send SamCart orders, subscription payments and refunds to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect SamCart
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **SamCart** and click **Create new integration**. Enter a name and the **Currency** your SamCart store uses, then click **Submit**. Roaspy copies the webhook URL to your clipboard. You can copy it again from the **Webhook URL** column.
+  </Step>
+  <Step title="Add the webhook in SamCart">
+    In SamCart, go to **Settings** > **Integrations** > **Notifications** and add the Roaspy URL as a notification URL.
+  </Step>
+  <Step title="Send a test event">
+    Make a test purchase or booking. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## What Roaspy receives
+
+| SamCart event | In Roaspy |
+| --- | --- |
+| Order | A purchase |
+| Recurring payment succeeded | A purchase |
+| Refund | The purchase is marked refunded |
+
+When SamCart is connected, the tracking script also reads the buyer's email on SamCart checkout pages. Install the [tracking script](/tracking/install-tracking-script) on your SamCart checkout too. You don't need a custom tracking domain for SamCart.
+
+## Matching to visitors
+
+Roaspy matches each order by email, then phone, and by Roaspy's visitor ID when the checkout passes it. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.
+
+<Warning>
+  If you also connect the payment processor behind SamCart, such as Stripe, the same sale can be recorded twice. Connect only one. See [Avoid counting sales twice](/integrations/overview#avoid-counting-sales-twice).
+</Warning>
+
+For a guide with screenshots, see [SamCart integration](https://help.roaspy.com/en/articles/14679555-samcart-integration-roaspy).

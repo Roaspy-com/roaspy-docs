@@ -1,0 +1,40 @@
+---
+title: "Calendly"
+description: "Track Calendly bookings, cancellations and no-shows, and credit calls to the ads that drove them."
+keywords: ["calendly", "booking", "calls", "appointments", "no-show", "scheduling"]
+---
+
+The Calendly integration records booked calls as bookings. They appear as **Calls** in your reports.
+
+## Connect Calendly
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Calendly**, click **Create new integration** and enter a name.
+  </Step>
+  <Step title="Sign in to Calendly">
+    Approve access in the window that opens. Roaspy subscribes to your Calendly events automatically.
+  </Step>
+  <Step title="Choose event types">
+    On the integration's events page, turn on **Enabled** for each event type Roaspy should track. Each row shows the event's name, duration and status.
+  </Step>
+</Steps>
+
+## What Roaspy receives
+
+| Calendly event | In Roaspy |
+| --- | --- |
+| Invitee books | A booking |
+| Invitee cancels | The booking is marked cancelled |
+| Invitee marked as no-show | The booking is marked no-show |
+| No-show mark removed | The no-show status is removed |
+
+## Matching bookings to visitors
+
+Roaspy matches each booking by the invitee's email. Install the [tracking script](/tracking/install-tracking-script) on the page where visitors opt in before booking, so their email is already linked to the ad they clicked.
+
+If you redirect invitees to a thank-you page, Calendly can add `invitee_email` to the URL. Roaspy reads it and identifies the visitor.
+
+## Add a booking manually
+
+Open a contact on the **Leads** page and add the call from the **Events** tab. You can also set **Show Up** or **No Show** there.

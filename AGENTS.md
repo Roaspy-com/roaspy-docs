@@ -18,8 +18,11 @@
 
 ## Terminology
 
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
+- "Organization" = company/agency account (holds billing). "Business" = one tracked brand. Don't say "workspace" or "account" for these.
+- "Contact" for an identified person; the dashboard page is **Leads**.
+- "Tracking script" (the UI also says "Tracking Pixel"); "custom tracking domain" for the CNAME subdomain.
+- "Captured Email" = typed but not submitted; "lead" = opt-in.
+- Annie = the in-app AI assistant.
 
 ## Style preferences
 
@@ -33,5 +36,8 @@
 
 ## Content boundaries
 
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+- Customer-facing only. No internal services, infra, admin app or super-admin impersonation.
+- Only document behaviour the code actually implements, not catalog marketing copy.
+- The tracking script has no browser JS API; send events via integrations or the REST API.
+- Don't document: tracking-service ingest endpoints (`/api/v1/s|c|e`), `GET /integration/meta/token`, the extension's AI chat, off-by-default `meta_*` MCP tools, Shopify cart-attribute allow-list.
+- `developers/api/openapi.json` is a cleaned copy of `https://api.roaspy.com/documentation/public.json` (API-key auth only, 3.1 nullables converted to 3.0, `if/then/else` removed). Re-apply those edits when refreshing it.

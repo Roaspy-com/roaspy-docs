@@ -1,0 +1,41 @@
+---
+title: "Square"
+description: "Send Square payments and refunds to Roaspy."
+keywords: ["square", "payments", "point of sale"]
+tag: "Beta"
+---
+
+<Note>
+  The Square integration is in beta. If something looks wrong, [contact support](mailto:team@roaspy.com).
+</Note>
+
+Send Square payments and refunds to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect Square
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Square** and click **Create new integration**. Enter a name.
+  </Step>
+  <Step title="Sign in to Square">
+    Sign in in the window that opens and approve read-only access to payments, orders, customers and appointments. Roaspy sets up the Square webhooks for you.
+  </Step>
+  <Step title="Check the connection">
+    The integration appears in the list once you approve access.
+  </Step>
+</Steps>
+
+## What Roaspy receives
+
+| Square event | In Roaspy |
+| --- | --- |
+| Payment created or updated | A purchase |
+| Refund created or updated | The purchase is marked refunded |
+
+## Matching to visitors
+
+Roaspy matches each payment by the buyer's email, then the customer's phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.

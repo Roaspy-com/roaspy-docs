@@ -1,0 +1,37 @@
+---
+title: "Google Ads conversions"
+description: "Upload leads, calls and sales from Roaspy to Google Ads as offline conversions."
+keywords: ["google ads conversions", "offline conversions", "gclid", "enhanced conversions", "conversion action"]
+---
+
+Roaspy uploads your conversions to Google Ads as offline click conversions. Google uses them in bidding and reporting.
+
+## Set up conversions
+
+<Steps>
+  <Step title="Open Conversions">
+    Go to **Settings** > **Integrations** > **Google Ads** and open the **Conversions** tab.
+  </Step>
+  <Step title="Add an event">
+    For an ad account, click **Add event**. Choose a **Google conversion action** and what to send it for under **Send this conversion for**.
+  </Step>
+  <Step title="Set attribution and start sending">
+    Choose the attribution settings, then turn sending on for the ad account.
+  </Step>
+</Steps>
+
+## Conversion actions
+
+Roaspy creates these conversion actions in your Google Ads account. If a name is already taken, Roaspy adds "Roaspy" to it.
+
+| Conversion action | Google category | Sent for, by default |
+| --- | --- | --- |
+| Purchase | Purchase | Unique sales |
+| Contact | Contact | Unique leads |
+| Book Appointment | Book appointment | Unique calls |
+| Submit Lead Form | Submit lead form | Unique applications |
+| Page View | Page view | Page views |
+
+## What Roaspy sends
+
+Each conversion includes a Google click ID (`gclid`, `gbraid` or `wbraid`) when the visitor has one. Without a click ID, Roaspy sends the hashed email, phone and name so Google can match the person. Purchases include the value, currency, order ID and items.

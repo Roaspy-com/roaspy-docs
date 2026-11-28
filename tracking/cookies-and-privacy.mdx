@@ -1,0 +1,43 @@
+---
+title: "Cookies and storage"
+description: "The cookies and browser storage the Roaspy script uses, and how to load it only after consent."
+keywords: ["cookies", "privacy", "consent", "gdpr", "first-party", "cookie banner"]
+---
+
+The Roaspy script stores a small amount of data in the visitor's browser so it can recognize returning visitors and keep their sessions together.
+
+## Cookies
+
+All cookies are first-party: they're set on your domain by the script, not by a Roaspy domain. They last 365 days.
+
+| Cookie | Purpose |
+| --- | --- |
+| `roaspy_clid` | Visitor ID. Set on your root domain so subdomains share it. |
+| `roaspy_sid` | Current session ID. |
+| `roaspy_last` | Time of the visitor's last activity, used to end sessions after 30 minutes. |
+| `roaspy_attr` | The attribution parameters of the current session. |
+| `roaspy_cid` | The Roaspy contact ID, once the visitor is identified. |
+| `roaspy_identify` | Name and phone details from a form, kept until they're sent with an email or phone. |
+
+On HTTPS pages, cookies use `SameSite=None; Secure`.
+
+The script also reads Meta's `_fbp` and `_fbc` cookies if your site sets them. It doesn't create them.
+
+## Other storage
+
+The script keeps a copy of the visitor ID in IndexedDB, or in `localStorage` if IndexedDB isn't available. This lets Roaspy recognize the visitor if the cookie is cleared.
+
+## Visitor identification
+
+The visitor ID comes from a browser fingerprint. It combines device and browser signals so Roaspy can recognize a returning visitor when cookies are missing.
+
+## Consent
+
+The script doesn't check for consent by itself. If your site needs consent before tracking, load the Roaspy script only after the visitor agrees. For example:
+
+- In Google Tag Manager, fire the Roaspy tag with a consent-based trigger. See [Install with Google Tag Manager](/tracking/install-tracking-script#google-tag-manager).
+- With a consent management platform, put the snippet in the category your platform runs after consent.
+
+<Note>
+  You're responsible for your site's privacy policy and consent setup. Mention Roaspy as an analytics and advertising provider in your privacy policy.
+</Note>

@@ -1,0 +1,113 @@
+---
+title: "Send server-side events"
+description: "Send purchases, contacts, bookings and ad clicks to Roaspy from your backend."
+keywords: ["server-side", "purchase api", "send purchase", "lead api", "booking api", "refund", "conversion"]
+---
+
+If your checkout, CRM or booking tool isn't a [built-in integration](/integrations/overview), send its events to Roaspy from your server. Roaspy matches each event to a visitor by email or phone, then credits it to the ad that brought them.
+
+<Info>
+  For the match to work, the visitor must have given the same email or phone on a page that runs the [tracking script](/tracking/install-tracking-script), for example in an opt-in form.
+</Info>
+
+All examples use your API key in `X-API-KEY`. See [Authentication](/developers/api/introduction#authentication).
+
+## Send a purchase
+
+`POST /api/v1/business/{businessId}/purchase`
+
+```bash
+curl -X POST "https://api.roaspy.com/api/v1/business/bus_xxxxxxxx/purchase" \
+  -H "X-API-KEY: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "jane@example.com",
+    "phone": "+15551234567",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "orderId": "order_1042",
+    "purchasePlatform": "my-checkout",
+    "status": "paid",
+    "amount": 4900,
+    "currency": "USD",
+    "products": [
+      { "id": "course-basic", "name": "Basic course", "price": 49, "currency": "USD", "quantity": 1 }
+    ]
+  }'
+```
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `email` | Yes | The buyer's email. Roaspy finds or creates the contact. |
+| `purchasePlatform` | Yes | A name for the system the sale came from, such as `my-checkout`. |
+| `status` | Yes | `pending`, `paid`, `failed` or `refunded`. |
+| `amount` | Yes | Whole number in the currency's smallest unit. `4900` is $49.00. |
+| `currency` | Yes | Currency code, such as `USD`. Roaspy converts it to your business currency. |
+| `orderId` | No | Your order ID. Roaspy generates one if you leave it out. |
+| `phone`, `firstName`, `lastName` | No | Extra details that help match the buyer. |
+| `orderCreatedAt`, `orderUpdatedAt` | No | ISO 8601 date-times. |
+| `products` | No | Line items. Each needs `id`, `name`, `price` and `currency`. |
+| `utm` | No | `source`, `medium`, `campaign`, `content` and `term` for the sale. |
+| `funnelExternalId` | No | The ID of the funnel the sale belongs to. |
+
+<Warning>
+  `amount` is in cents, but `products[].price` is in normal currency units. Sending `49` as `amount` records a $0.49 sale.
+</Warning>
+
+The response includes the purchase `id`. Save it to update or refund the purchase later.
+
+### Update or refund a purchase
+
+- `PATCH /api/v1/business/{businessId}/purchase/{purchaseId}` updates any purchase field.
+- `PATCH /api/v1/business/{businessId}/purchase/{purchaseId}/refund` marks it refunded. You can send `refundedAt` as an ISO 8601 date-time.
+
+## Send a lead
+
+`POST /api/v1/business/{businessId}/contact`
+
+```bash
+curl -X POST "https://api.roaspy.com/api/v1/business/bus_xxxxxxxx/contact" \
+  -H "X-API-KEY: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "email": "jane@example.com", "firstName": "Jane", "lastName": "Doe", "phone": "+15551234567" }'
+```
+
+Only `email` is required. If a contact with that email already exists, the API returns `409` with the existing contact's `id`.
+
+## Send a booking
+
+`POST /api/v1/business/{businessId}/booking`
+
+```bash
+curl -X POST "https://api.roaspy.com/api/v1/business/bus_xxxxxxxx/booking" \
+  -H "X-API-KEY: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "bookingPlatform": "calendly",
+    "status": "active",
+    "email": "jane@example.com",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "externalId": "evt_123",
+    "startTime": "2026-12-01T15:00:00Z",
+    "endTime": "2026-12-01T15:30:00Z",
+    "name": "Discovery call"
+  }'
+```
+
+`status` is one of `active`, `inactive`, `show`, `completed`, `cancelled`, `no_show` or `invalid`. Update it with `PATCH /booking/{bookingId}` as the call happens, so **Show Up** metrics stay accurate.
+
+`bookingPlatform` must be `calendly`, `gohighlevel` or `iclosed`.
+
+## Send an ad click from your server
+
+`POST /api/v1/business/{businessId}/click` records an ad click you captured yourself, for example on a server-rendered landing page or a lead form outside your site.
+
+Required fields are `platform` (`meta_ads` or `google_ads`), `pageUrl`, `email`, `firstName` and `lastName`. Add click details in `meta` (`fbclid`, `fbc`, `fbp`, `fbcId`, `rAdId`) or `google` (`gclid`, `gbraid`, `wbraid`, `campaignId`, `groupId`, `adId`), plus `utm`, `ipAddress` and `userAgent` when you have them.
+
+## Other ingest endpoints
+
+- `POST /form-response` records a form or application submission for an existing contact, with a `qualificationStatus` of `qualified` or `unqualified`.
+- `PATCH /contact/status-by-email` and `PATCH /contact/{contactId}/status` move a contact through your pipeline.
+
+See the [API reference](/api-reference/whoami/who-am-i) for every field.

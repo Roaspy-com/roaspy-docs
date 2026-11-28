@@ -1,0 +1,51 @@
+---
+title: "Cross-domain tracking"
+description: "Follow a visitor from your landing page to a checkout or booking page on another domain."
+keywords: ["cross domain", "rpclid", "subdomain", "checkout domain", "funnel"]
+---
+
+Many funnels move visitors between domains, for example from `yourbrand.com` to `checkout.otherplatform.com`. Roaspy keeps them as one visitor, so the sale is credited to the ad that started the visit.
+
+## Subdomains
+
+You don't need to do anything for subdomains. Roaspy stores the visitor ID in a cookie on your root domain, so `www.yourbrand.com`, `shop.yourbrand.com` and `book.yourbrand.com` share it.
+
+<Warning>
+  Browsers reject root-domain cookies on some country-code domains, such as `.co.uk`. On these domains, subdomains are linked the same way as separate domains.
+</Warning>
+
+## Separate domains
+
+Roaspy links separate domains automatically when both conditions are true:
+
+1. The [tracking script](/tracking/install-tracking-script) is installed on **both** domains.
+2. The visitor moves between them by clicking a normal link (`<a href="...">`).
+
+When the visitor clicks a link to another domain, the script adds `rpclid` to the link URL. The script on the destination page reads it and continues the same visitor.
+
+Roaspy doesn't add `rpclid` to:
+
+- links within the same domain
+- links that aren't `http` or `https`
+- file storage links on `amazonaws.com`, `storage.googleapis.com` and `blob.core.windows.net`
+- links that already have `rpclid`
+
+## Redirects and buttons
+
+If a visitor reaches the other domain through a JavaScript redirect, a form action or a button, no link is clicked, so `rpclid` isn't added. Add it to the destination URL yourself. The visitor ID is stored in the `roaspy_clid` cookie:
+
+```javascript Add the visitor ID to a redirect
+function getRoaspyVisitorId() {
+  const match = document.cookie.match(/(?:^|;\s*)roaspy_clid=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+const url = new URL("https://checkout.example.com/order");
+const visitorId = getRoaspyVisitorId();
+if (visitorId) url.searchParams.set("rpclid", visitorId);
+window.location.href = url.toString();
+```
+
+<Tip>
+  If a payment or booking tool on the other domain can't run the script, connect it as an [integration](/integrations/overview) instead. Roaspy then matches the sale to the visitor by email or phone.
+</Tip>

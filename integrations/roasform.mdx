@@ -1,0 +1,49 @@
+---
+title: "RoasForm"
+description: "Send RoasForm completed and partial leads to Roaspy."
+keywords: ["roasform", "forms", "applications", "partial leads"]
+tag: "Beta"
+---
+
+<Note>
+  The RoasForm integration is in beta. If something looks wrong, [contact support](mailto:team@roaspy.com).
+</Note>
+
+Send RoasForm completed and partial leads to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect RoasForm
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **RoasForm** and click **Create new integration**. Enter a name and click **Submit**. Roaspy copies the webhook URL to your clipboard. You can copy it again from the **Webhook URL** column.
+  </Step>
+  <Step title="Add the webhook in RoasForm">
+    In RoasForm, add a webhook with the Roaspy URL.
+  </Step>
+  <Step title="Send a test event">
+    Make a test purchase or booking. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## What Roaspy receives
+
+| RoasForm event | In Roaspy |
+| --- | --- |
+| Completed lead | An application |
+| Partial lead | An application from a form the visitor didn't finish |
+
+Roaspy reads the `qualification` field on each response. RoasForm also passes Roaspy's visitor ID, which links the response to the visit.
+
+You can also add a response manually. Open the contact on the **Leads** page and use the **Events** tab.
+
+## Matching to visitors
+
+Roaspy matches each response by email, then phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.

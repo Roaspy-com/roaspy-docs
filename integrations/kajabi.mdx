@@ -1,0 +1,47 @@
+---
+title: "Kajabi"
+description: "Send Kajabi payments to Roaspy."
+keywords: ["kajabi", "courses", "memberships"]
+---
+
+Send Kajabi payments to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect Kajabi
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Kajabi** and click **Create new integration**. Enter a name and click **Submit**. Roaspy copies the webhook URL to your clipboard. You can copy it again from the **Webhook URL** column.
+  </Step>
+  <Step title="Add the webhook in Kajabi">
+    In Kajabi, add a webhook with the Roaspy URL for successful payments.
+  </Step>
+  <Step title="Send a test event">
+    Make a test purchase or booking. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## What Roaspy receives
+
+| Kajabi event | In Roaspy |
+| --- | --- |
+| Payment succeeded | A purchase |
+
+Kajabi doesn't send refunds to Roaspy. To record a refund, open the contact on the **Leads** page and refund the purchase from the **Events** tab.
+
+## Matching to visitors
+
+Roaspy matches each payment by email, then phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.
+
+<Warning>
+  If you also connect the payment processor behind Kajabi, such as Stripe, the same sale can be recorded twice. Connect only one. See [Avoid counting sales twice](/integrations/overview#avoid-counting-sales-twice).
+</Warning>
+
+For a guide with screenshots, see [Kajabi integration](https://help.roaspy.com/en/articles/15013911-kajabi-integration).

@@ -1,0 +1,48 @@
+---
+title: "Plug&Pay"
+description: "Send Plug&Pay paid orders to Roaspy."
+keywords: ["plug&pay", "plugandpay", "checkout"]
+---
+
+Send Plug&Pay paid orders to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- A Plug&Pay API token. In Plug&Pay, create one under **Settings** > **Developers**.
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect Plug&Pay
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Plug&Pay** and click **Create new integration**. Enter a name and your Plug&Pay **API Token**, then click **Submit**. Roaspy copies the webhook URL to your clipboard. You can copy it again from the **Webhook URL** column.
+  </Step>
+  <Step title="Add the webhook in Plug&Pay">
+    In Plug&Pay, add a webhook rule for paid orders that posts to the Roaspy URL.
+  </Step>
+  <Step title="Send a test event">
+    Make a test purchase or booking. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## What Roaspy receives
+
+| Plug&Pay event | In Roaspy |
+| --- | --- |
+| Order payment completed | A purchase |
+
+Plug&Pay webhooks only include an event ID, so Roaspy uses your API token to read the full order from Plug&Pay.
+
+## Matching to visitors
+
+Roaspy matches each order by email, then phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.
+
+<Warning>
+  If you also connect the payment processor behind Plug&Pay, such as Stripe, the same sale can be recorded twice. Connect only one. See [Avoid counting sales twice](/integrations/overview#avoid-counting-sales-twice).
+</Warning>
+
+For a guide with screenshots, see [Plug&Pay integration](https://help.roaspy.com/en/articles/16208903-plug-pay-integration).

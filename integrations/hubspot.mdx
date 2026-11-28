@@ -1,0 +1,44 @@
+---
+title: "HubSpot"
+description: "Send HubSpot form submissions and meetings to Roaspy."
+keywords: ["hubspot", "crm", "forms", "meetings"]
+tag: "Beta"
+---
+
+<Note>
+  The HubSpot integration is in beta. If something looks wrong, [contact support](mailto:team@roaspy.com).
+</Note>
+
+Send HubSpot form submissions and meetings to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect HubSpot
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **HubSpot** and click **Create new integration**. Enter a name.
+  </Step>
+  <Step title="Sign in to HubSpot">
+    Sign in in the window that opens and approve access to your forms and meetings. Roaspy sets up the HubSpot webhooks for you.
+  </Step>
+  <Step title="Check the connection">
+    The integration appears in the list once you approve access.
+  </Step>
+</Steps>
+
+## What Roaspy receives
+
+| HubSpot event | In Roaspy |
+| --- | --- |
+| Form submission | An application |
+| Meeting scheduled or rescheduled | A booking |
+| Meeting cancelled | The booking is marked cancelled |
+| Meeting completed | The booking is marked as a show-up |
+| Meeting no-show | The booking is marked no-show |
+
+## Matching to visitors
+
+Roaspy matches each submission or meeting by email, then phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.

@@ -1,0 +1,54 @@
+---
+title: "Send conversions to ad platforms"
+sidebarTitle: "Overview"
+description: "Send Roaspy's attributed leads, calls and sales back to Meta and Google so their algorithms optimize for real results."
+keywords: ["conversions api", "capi", "offline conversions", "server-side", "meta pixel", "google conversions"]
+---
+
+Meta and Google optimize your campaigns toward the conversions they can see. Browser pixels miss many of them, and they can't see sales that happen in your CRM or payment processor.
+
+Roaspy sends the conversions it tracked back to each platform from its servers:
+
+- to Meta through the [Conversions API](/conversions/meta-conversions-api)
+- to Google as [offline conversion uploads](/conversions/google-ads-conversions)
+
+## Which conversions are sent
+
+A conversion is sent only when the contact's first or last touch is an ad on that platform. Roaspy doesn't send a sale to Meta if the buyer only ever clicked Google ads.
+
+You choose which results to send for each pixel or ad account:
+
+| Group | Event options |
+| --- | --- |
+| Leads | Total Leads, Unique Leads, Total All Leads, Total Qualified Leads |
+| Sales | Unique Sale, Total Sale |
+| Calls | Unique Call, Total Call, Total Show Up |
+| Applications | Unique Application, Total Application, Total Qualified Application, Total Unqualified Application |
+| Traffic | Total Page Views |
+
+You can also send a conversion only for sales of specific **products**.
+
+<Tip>
+  "Unique" events fire once per person. Use them when you want the platform to find new customers, not repeat buyers.
+</Tip>
+
+## Before you start
+
+- Connect [Meta Ads](/integrations/meta-ads) or [Google Ads](/integrations/google-ads).
+- Install the [tracking script](/tracking/install-tracking-script), so Roaspy captures click IDs such as `fbclid` and `gclid`.
+- Connect the [integrations](/integrations/overview) where your sales and bookings happen.
+
+<Note>
+  Let data flow for about a week before you change campaign optimization to a Roaspy conversion. The platform needs enough events to learn from.
+</Note>
+
+## Attribution settings
+
+Each pixel and ad account has its own **Attribution settings**:
+
+- the model: **First Click**, **Last Click** or **Scientific** with a time window
+- **Ignore organic**: when it's on, organic traffic is excluded from attribution
+
+## Check what was sent
+
+Each pixel and ad account has an event log. Each event shows as **sent**, **pending** or **failed**.

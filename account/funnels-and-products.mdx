@@ -1,0 +1,24 @@
+---
+title: "Funnels and products"
+description: "Group your sales by funnel and product to filter reports and build product metrics."
+keywords: ["funnels", "products", "product groups", "filters"]
+---
+
+Roaspy builds a list of your funnels and products from the sales your integrations send.
+
+## Funnels
+
+Go to **Settings** > **General** > **Funnels** to see each funnel and how many products it has. Click **Update funnel** to rename one.
+
+## Products
+
+Go to **Settings** > **General** > **Products** to see each product with its price and funnel.
+
+## Where they're used
+
+- **Report filters**: filter the [Reports](/analytics/reports#filters) page by funnel or product.
+- **Custom metrics**: create a **Product** [custom metric](/analytics/reports#custom-metrics) to count sales of a product or product group, such as an upsell.
+- **Conversions**: send a conversion to Meta or Google only for [specific products](/conversions/overview#which-conversions-are-sent).
+- **Audiences**: build an [audience](/conversions/audiences) of a product's buyers.
+
+When you send purchases with the API, include `products` and `funnelExternalId` so they appear here. See [Send server-side events](/developers/api/server-side-events#send-a-purchase).

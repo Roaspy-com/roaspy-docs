@@ -1,0 +1,108 @@
+---
+title: "Roaspy API"
+sidebarTitle: "Introduction"
+description: "Send purchases, leads and bookings from your server, and read your attribution data."
+keywords: ["api", "rest api", "api key", "server-side", "authentication", "rate limit"]
+---
+
+Use the Roaspy API to:
+
+- send purchases, contacts, bookings and form responses from your own systems
+- read reports, analytics and contact journeys
+- manage tracking links, custom metrics and outbound webhooks
+
+## Base URL
+
+```text
+https://api.roaspy.com
+```
+
+Every business route includes your business ID, which starts with `bus_`:
+
+```text
+https://api.roaspy.com/api/v1/business/{businessId}/...
+```
+
+Find your business ID in **Settings** > **General**, or in your dashboard URL: `app.roaspy.com/{businessId}/...`.
+
+## Authentication
+
+Authenticate every request with an API key in the `X-API-KEY` header.
+
+<Steps>
+  <Step title="Create an API key">
+    In Roaspy, go to **Settings** > **General** > **API Keys** and create a key. You need the **Owner** or **Admin** role.
+
+    You can name a key, turn it off, and give it an expiry date.
+  </Step>
+  <Step title="Test the key">
+    Call `GET /api/v1/whoami`. It returns the business the key belongs to.
+
+    ```bash
+    curl https://api.roaspy.com/api/v1/whoami \
+      -H "X-API-KEY: YOUR_API_KEY"
+    ```
+
+    ```json Response
+    {
+      "statusCode": 200,
+      "message": "Success",
+      "data": {
+        "businessId": "bus_xxxxxxxx",
+        "businessName": "Your business"
+      }
+    }
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  An API key gives full access to one business's data. Keep it on your server. Never put it in browser code or a public repository.
+</Warning>
+
+Each key belongs to one business. If the `businessId` in the URL doesn't match the key's business, the API returns `403`.
+
+## Responses
+
+Every response uses the same shape:
+
+```json
+{
+  "statusCode": 201,
+  "message": "Success",
+  "data": { }
+}
+```
+
+On errors, `data` is `null` and `message` describes the problem.
+
+| Status | Meaning |
+| --- | --- |
+| `200` | The request succeeded. |
+| `201` | The resource was created. |
+| `400` | The request body or parameters are invalid. |
+| `401` | The API key is missing, invalid, expired or turned off. |
+| `403` | The API key doesn't belong to this business. |
+| `409` | The resource already exists, for example a contact with the same email. |
+| `429` | You've sent too many requests. |
+
+## Rate limits
+
+You can send up to 1,000 requests per minute. Each response includes these headers:
+
+| Header | Description |
+| --- | --- |
+| `X-RateLimit-Limit` | Requests allowed per window. |
+| `X-RateLimit-Remaining` | Requests left in the current window. |
+| `X-RateLimit-Reset` | Seconds until the window resets. |
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Send server-side events" icon="server" href="/developers/api/server-side-events">
+    Send purchases, leads and bookings from your backend.
+  </Card>
+  <Card title="API reference" icon="code" href="/api-reference/whoami/who-am-i">
+    Every endpoint with request and response fields.
+  </Card>
+</Columns>

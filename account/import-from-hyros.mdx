@@ -1,0 +1,26 @@
+---
+title: "Import data from Hyros"
+sidebarTitle: "Import from Hyros"
+description: "Bring your historical Hyros data into Roaspy."
+keywords: ["hyros", "import", "migrate", "data import", "switch"]
+---
+
+If you're moving from Hyros, import your existing data so your reports include your history.
+
+<Steps>
+  <Step title="Get a Hyros API key">
+    In Hyros, create an API key.
+  </Step>
+  <Step title="Start the import">
+    In Roaspy, go to **Settings** > **General** > **Data Imports**, open the **Hyros** tab and add your API key.
+  </Step>
+  <Step title="Wait for it to finish">
+    The import status shows **Queued**, **In progress**, **Completed** or **Failed**.
+  </Step>
+</Steps>
+
+## Keep your ad URLs
+
+You don't need to change the URL parameters on your existing ads. Roaspy reads Hyros-style parameters such as `h_ad_id` and `h_keyword`. See [What gets tracked](/tracking/what-roaspy-tracks#url-parameters).
+
+Replace the Hyros script on your site with the [Roaspy tracking script](/tracking/install-tracking-script).

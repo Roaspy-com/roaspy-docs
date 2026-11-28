@@ -1,0 +1,43 @@
+---
+title: "Acuity Scheduling"
+description: "Send Acuity appointments to Roaspy and credit booked calls to your ads."
+keywords: ["acuity", "acuity scheduling", "appointments"]
+---
+
+Send Acuity appointments to Roaspy and credit booked calls to your ads. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect Acuity Scheduling
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Acuity Scheduling** and click **Create new integration**. Enter a name.
+  </Step>
+  <Step title="Sign in to Acuity">
+    Sign in in the window that opens and approve access to your appointments. Roaspy sets up the Acuity webhooks for you.
+  </Step>
+  <Step title="Check the connection">
+    The integration appears in the list once you approve access.
+  </Step>
+</Steps>
+
+## What Roaspy receives
+
+| Acuity Scheduling event | In Roaspy |
+| --- | --- |
+| Appointment scheduled | A booking |
+| Appointment rescheduled | The booking is updated |
+| Appointment cancelled | The booking is marked cancelled |
+
+<Tip>
+  Add an intake form field whose name contains `roaspy_fp`. When the scheduler is embedded on a page with the [tracking script](/tracking/install-tracking-script), Roaspy uses it to link the booking to the visit.
+</Tip>
+
+## Matching to visitors
+
+Roaspy matches each appointment by email, then phone. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.
+
+For a guide with screenshots, see [Acuity Scheduling](https://help.roaspy.com/en/articles/15422614-acuity-scheduling).

@@ -1,0 +1,75 @@
+---
+title: "Set up Roaspy"
+sidebarTitle: "Setup guide"
+description: "Go from a new account to attributed sales in eight steps."
+keywords: ["setup", "onboarding", "getting started", "quickstart", "install"]
+---
+
+When you sign up, Roaspy opens a setup guide with eight steps. This page follows the same order. You can skip a step and come back to it later from **Settings**.
+
+<Info>
+  Most businesses finish setup in about 30 minutes. DNS changes can take longer to take effect, but usually finish within 10 minutes.
+</Info>
+
+<Steps>
+  <Step title="Set up your business">
+    Enter your **Business Name**, **Timezone** and **Currency**.
+
+    - Every chart, date filter and report uses this timezone.
+    - Roaspy converts revenue from every platform into this currency. Pick the currency your ad accounts use.
+
+    You can change both later in **Settings** > **General**.
+  </Step>
+  <Step title="Connect your ad platforms">
+    Connect [Meta Ads](/integrations/meta-ads) and [Google Ads](/integrations/google-ads). Campaign data starts syncing within 5 minutes.
+
+    Roaspy has read-only access to your ads. It can't create, edit or pause them.
+  </Step>
+  <Step title="Turn on conversion sending">
+    Choose the Meta pixels and Google ad accounts Roaspy should send conversions to. See [Send conversions to ad platforms](/conversions/overview).
+
+    You need a connected ad platform first. You can change this later in **Settings** > **Integrations**.
+  </Step>
+  <Step title="Add your tracking domain">
+    Add a subdomain, such as `roaspy.yourdomain.com`, and create one CNAME record with your DNS provider. See [Set up a custom tracking domain](/tracking/custom-tracking-domain).
+
+    If your whole funnel runs on a hosted checkout, such as SamCart or Shopify, you can skip this step.
+  </Step>
+  <Step title="Install the tracking code">
+    Copy the snippet and paste it into the `<head>` of every page you want to track. See [Install the tracking script](/tracking/install-tracking-script).
+  </Step>
+  <Step title="Connect your sales and leads">
+    Connect the tools where sales, bookings and form submissions happen: your payment processor, store, checkout, CRM, booking tool or form builder. See [Integrations](/integrations/overview).
+
+    Access is read-only. Roaspy never charges, refunds or changes anything.
+  </Step>
+  <Step title="Add URL parameters to your ads">
+    Add Roaspy's parameters to your Meta and Google ads, so each click carries the ad it came from. See [URL parameters](/tracking/url-parameters).
+  </Step>
+  <Step title="Install the Chrome extensions">
+    Add [Roaspy for Meta Ads and Roaspy for Google Ads](/extension/chrome-extensions) to see Roaspy data inside your ad managers.
+  </Step>
+</Steps>
+
+## Check it worked
+
+1. Visit your site in a new browser window.
+2. In Roaspy, go to **Settings** > **Domain Setup**. Under **Check Script Installation**, enter your site's URL and click **Check Installation**.
+3. You should see **Script is installed**.
+
+Submit a form on your site with a test email. The contact appears on the **Leads** page within a few seconds.
+
+## Getting started checklist
+
+After the setup guide, the dashboard shows a **Getting Started** checklist. It tracks what's left: connecting ads, adding a domain, copying the DNS record and tracking code, testing the install, connecting a payment processor, setting the timezone and currency, inviting your team and installing the extension.
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Invite your team" icon="users" href="/account/team-and-roles">
+    Give teammates access with the right role.
+  </Card>
+  <Card title="Read your reports" icon="chart-column" href="/analytics/reports">
+    See revenue and ROAS for every campaign, ad set and ad.
+  </Card>
+</Columns>

@@ -1,0 +1,38 @@
+---
+title: "PayPal"
+description: "Send PayPal payments and refunds to Roaspy."
+keywords: ["paypal", "payments", "refunds"]
+---
+
+Send PayPal payments and refunds to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- A PayPal REST app. In the [PayPal developer dashboard](https://developer.paypal.com), create one and copy its **Client ID** and **Client Secret**.
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect PayPal
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **PayPal** and click **Create new integration**. Enter a name and your PayPal **Client ID** and **Client Secret**, then click **Submit**.
+  </Step>
+  <Step title="Let Roaspy finish the setup">
+    Roaspy creates the PayPal webhook for you, so there's nothing to paste into PayPal.
+  </Step>
+  <Step title="Check the connection">
+    Make a test payment. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+## What Roaspy receives
+
+| PayPal event | In Roaspy |
+| --- | --- |
+| Checkout order completed | A purchase |
+| Payment capture completed | A purchase |
+| Payment capture refunded or reversed | The purchase is marked refunded |
+
+## Matching to visitors
+
+PayPal only shares the payer's email address. Make sure buyers use the same email on your site, for example in an opt-in form. For the sale or booking to be credited to an ad, the person must have given the same email or phone on a page with the tracking script.

@@ -1,0 +1,41 @@
+---
+title: "Shopify"
+description: "Send Shopify orders and refunds to Roaspy."
+keywords: ["shopify", "ecommerce", "orders", "store"]
+tag: "Beta"
+---
+
+<Note>
+  The Shopify integration is in beta. [Contact support](mailto:team@roaspy.com) before you connect your store, so we can help you set it up.
+</Note>
+
+The Shopify integration sends your store's orders and refunds to Roaspy.
+
+## Connect Shopify
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Shopify** and click **Create new integration**.
+  </Step>
+  <Step title="Enter your store">
+    Enter your **Store name or url**, for example `mystore` or `mystore.myshopify.com`.
+  </Step>
+  <Step title="Approve access">
+    Approve the Roaspy app in Shopify. It only asks to read orders.
+  </Step>
+</Steps>
+
+To connect more than one store, create one integration for each.
+
+## What Roaspy receives
+
+| Shopify event | In Roaspy |
+| --- | --- |
+| Order created or paid | A purchase, with line items |
+| Refund created | The purchase is marked refunded |
+
+Roaspy matches each order to a contact by the order's email, so install the [tracking script](/tracking/install-tracking-script) on your store too.
+
+## Install the tracking script on Shopify
+
+In Shopify admin, go to **Online Store** > **Themes**, click **Edit code** on your theme, and paste the snippet into `theme.liquid`, just before `</head>`.

@@ -1,0 +1,118 @@
+---
+title: "Integrations overview"
+sidebarTitle: "Overview"
+description: "Connect your ad platforms and the tools where sales, bookings and leads happen."
+keywords: ["integrations", "connect", "webhook", "payment processor", "crm", "booking", "forms"]
+mode: "wide"
+---
+
+Integrations bring two kinds of data into Roaspy:
+
+- **Ad data** from Meta and Google: campaigns, ads and spend.
+- **Results** from your payment processor, store, CRM, booking tool or form builder: purchases, refunds, bookings and form responses.
+
+To connect one, go to **Settings** > **Integrations** and select the tool.
+
+Roaspy's access is read-only. It never charges, refunds or changes anything in your tools.
+
+## Ad platforms
+
+<Columns cols={2}>
+  <Card title="Meta Ads" icon="meta" href="/integrations/meta-ads">
+    Facebook and Instagram campaigns, spend and Conversions API.
+  </Card>
+  <Card title="Google Ads" icon="google" href="/integrations/google-ads">
+    Campaigns, spend and offline conversion uploads.
+  </Card>
+</Columns>
+
+## Sales, bookings and leads
+
+| Integration | Category | How you connect | What Roaspy receives |
+| --- | --- | --- | --- |
+| [Stripe](/integrations/stripe) | Payments | Sign in to Stripe | Payments, refunds, trials |
+| [PayPal](/integrations/paypal) | Payments | Client ID and secret | Payments, refunds |
+| [NMI](/integrations/nmi) | Payments | Webhook URL and API key | Payments, refunds, voids |
+| [Cashflows](/integrations/cashflows) | Payments | Webhook URL, configuration ID and API key | Payments |
+| [Whop](/integrations/whop) | Payments | Webhook URL | Payments, refunds |
+| [Fanbasis](/integrations/fanbasis) | Payments | API key | Payments, refunds |
+| [Helcim](/integrations/helcim) (beta) | Payments | Webhook URL, API key and verifier token | Card payments |
+| [Square](/integrations/square) (beta) | Payments | Sign in to Square | Payments, refunds |
+| [Shopify](/integrations/shopify) (beta) | Stores | Sign in to Shopify | Orders, refunds |
+| [WooCommerce](/integrations/woocommerce) | Stores | Webhook URL | Orders, refunds |
+| [ClickFunnels Classic](/integrations/clickfunnels) | Funnels | Webhook URL | Purchases, refunds |
+| [ClickFunnels 2.0](/integrations/clickfunnels-2) | Funnels | Webhook URL | Paid and refunded invoices, appointments |
+| [GoHighLevel](/integrations/gohighlevel) | CRM | Install the app, or webhook URL | Orders, won opportunities, appointments, qualification tags |
+| [SamCart](/integrations/samcart) | Checkouts | Webhook URL | Orders, refunds, subscription payments |
+| [ThriveCart](/integrations/thrivecart) | Checkouts | Webhook URL | Orders, refunds |
+| [Kajabi](/integrations/kajabi) | Courses | Webhook URL | Payments |
+| [Teachable](/integrations/teachable) (beta) | Courses | Webhook URL | Transactions, refunds |
+| [Kartra](/integrations/kartra) | Marketing | Webhook URL | Sales, refunds |
+| [Systeme.io](/integrations/systeme-io) | Marketing | Webhook URL and secret | Sales, cancellations |
+| [Rafflex](/integrations/rafflex) | Competitions | Webhook URL | Completed orders |
+| [Plug&Pay](/integrations/plug-and-pay) | Checkouts | Webhook URL and API token | Paid orders |
+| [Calendly](/integrations/calendly) | Scheduling | Sign in to Calendly | Bookings, cancellations, no-shows |
+| [Acuity Scheduling](/integrations/acuity-scheduling) | Scheduling | Sign in to Acuity | Bookings, reschedules, cancellations |
+| [iClosed](/integrations/iclosed) | Scheduling | Webhook URL | Bookings, reschedules, cancellations |
+| [OnceHub](/integrations/oncehub) | Scheduling | Webhook URL | Bookings, reschedules, cancellations, no-shows |
+| [Lunacal](/integrations/lunacal) (beta) | Scheduling | Webhook URL | Bookings, reschedules, cancellations |
+| [SalesKick](/integrations/saleskick) | Scheduling | Webhook URL | Scheduled calls |
+| [HubSpot](/integrations/hubspot) (beta) | CRM | Sign in to HubSpot | Form submissions, meetings |
+| [Typeform](/integrations/typeform) | Forms | Webhook URL | Form responses |
+| [Tally](/integrations/tally) | Forms | Webhook URL | Form responses |
+| [Youform](/integrations/youform) | Forms | Webhook URL | Form responses |
+| [RoasForm](/integrations/roasform) (beta) | Forms | Webhook URL | Completed and partial leads |
+| [Zapier](/integrations/zapier) | Automation | Accept the app invite | Anything you build |
+| [Make](/integrations/make) | Automation | Accept the app invite | Anything you build |
+
+Not listed? Send events with the [Roaspy API](/developers/api/server-side-events), or through [Zapier](/integrations/zapier) or [Make](/integrations/make).
+
+## How connections work
+
+### Sign-in connections
+
+For Stripe, Square, Shopify, Calendly, Acuity, HubSpot and the GoHighLevel app:
+
+1. Click **Create new integration** and enter a name.
+2. Sign in to the tool in the window that opens and approve access.
+
+Roaspy sets up the rest, including the tool's webhooks.
+
+### Webhook connections
+
+For the other tools:
+
+<Steps>
+  <Step title="Create the integration">
+    Click **Create new integration**, enter a **Name** and any fields the tool needs, such as an API key, then click **Submit**.
+  </Step>
+  <Step title="Copy the webhook URL">
+    Roaspy copies the webhook URL to your clipboard. You can also copy it from the **Webhook URL** column. It looks like this:
+
+    ```text
+    https://api.roaspy.com/api/v1/webhook/{platform}/{key}
+    ```
+  </Step>
+  <Step title="Add it to the tool">
+    In the tool's webhook or notification settings, paste the URL and choose the events listed on its page in these docs.
+  </Step>
+  <Step title="Wait for the first event">
+    The status shows **Waiting for event** until the first webhook arrives, then **Connected**. Make a test purchase or booking to check it.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## How results are matched to visitors
+
+Roaspy matches each purchase, booking or form response to a contact by **email first, then phone**. If there's no match, it creates a new contact.
+
+The contact's ad clicks come from the [tracking script](/tracking/install-tracking-script). For a sale to be credited to an ad, the buyer must have used the same email or phone on your site, for example in an opt-in form or on the checkout page.
+
+Some tools pass Roaspy's visitor ID through the checkout or form, which links the result to the visit even without a matching email. These include embedded Typeform forms, SamCart checkouts, and Acuity intake forms with a `roaspy_fp` field.
+
+## Avoid counting sales twice
+
+If you connect a checkout, such as SamCart, and the payment processor behind it, such as Stripe, Roaspy can record the same sale twice. Roaspy warns you with **Possible duplicate sales tracking** when you connect both. Connect only one source for each sale.

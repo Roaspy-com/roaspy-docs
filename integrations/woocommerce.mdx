@@ -1,0 +1,39 @@
+---
+title: "WooCommerce"
+description: "Send WooCommerce orders and refunds to Roaspy with a webhook."
+keywords: ["woocommerce", "wordpress", "funnelkit", "orders", "webhook"]
+---
+
+The WooCommerce integration records your store's orders and refunds. It also works with FunnelKit checkouts.
+
+## Connect WooCommerce
+
+<Steps>
+  <Step title="Create the integration in Roaspy">
+    Go to **Settings** > **Integrations** > **WooCommerce**, click **Create new integration**, enter a name and click **Submit**. Roaspy copies the webhook URL.
+  </Step>
+  <Step title="Add webhooks in WooCommerce">
+    In WordPress, go to **WooCommerce** > **Settings** > **Advanced** > **Webhooks** and add two webhooks with the Roaspy URL as the **Delivery URL**:
+
+    | Topic | Delivery URL |
+    | --- | --- |
+    | Order created | Your Roaspy webhook URL |
+    | Order updated | Your Roaspy webhook URL |
+
+    Set **Status** to **Active** and save.
+  </Step>
+  <Step title="Place a test order">
+    The integration status changes to **Connected** when the first order arrives.
+  </Step>
+</Steps>
+
+For a guide with screenshots, see [Connecting WooCommerce with Roaspy](https://help.roaspy.com/en/articles/14650341-connecting-woocommerce-with-roaspy).
+
+## What Roaspy receives
+
+| WooCommerce event | In Roaspy |
+| --- | --- |
+| Order created or updated | A purchase |
+| Order updated to **Refunded** | The purchase is marked refunded |
+
+Roaspy matches orders by billing email, then billing phone. Install the [tracking script](/tracking/install-tracking-script) on your WordPress site too.

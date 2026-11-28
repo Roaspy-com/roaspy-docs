@@ -1,0 +1,54 @@
+---
+title: "Stripe"
+description: "Send Stripe payments and refunds to Roaspy and credit them to the right ad."
+keywords: ["stripe", "payments", "stripe app", "refunds", "charges", "metadata"]
+---
+
+The Roaspy Stripe app sends your successful payments and refunds to Roaspy automatically.
+
+## Connect Stripe
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **Stripe**, click **Create new integration** and enter a name.
+  </Step>
+  <Step title="Approve the Roaspy app">
+    Sign in to Stripe in the window that opens, choose your account, and install the Roaspy app.
+  </Step>
+  <Step title="Check the connection">
+    You'll see **Successfully connected to Stripe**.
+  </Step>
+</Steps>
+
+The app only reads data. Its permissions cover charges, customers, payment intents and subscriptions.
+
+## What Roaspy receives
+
+| Stripe event | In Roaspy |
+| --- | --- |
+| A charge succeeds | A purchase |
+| A charge is refunded | The purchase is marked refunded |
+| A subscription starts with a free trial | The contact is marked qualified, so you can send trial starts as a conversion |
+
+Subscription renewals are charges, so each renewal is recorded as its own purchase.
+
+## Matching payments to visitors
+
+Roaspy finds the buyer's email in this order:
+
+1. the Stripe customer's email
+2. `email` in the charge's metadata
+3. the billing details email
+4. the receipt email
+
+<Tip>
+  If your checkout doesn't create Stripe customers, add the buyer's details to the payment's **metadata**: `email`, `phone`, `first_name` and `last_name`. Roaspy uses them to match the sale.
+</Tip>
+
+## Update permissions
+
+When Roaspy releases a new version of the app, click **Re-authorize** on the integration to approve any new permissions.
+
+## Avoid duplicates
+
+If your checkout tool, such as SamCart or ClickFunnels, already sends sales to Roaspy and also uses Stripe, connect only one of them. See [Avoid counting sales twice](/integrations/overview#avoid-counting-sales-twice).
