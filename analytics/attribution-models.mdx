@@ -33,11 +33,37 @@ Scientific has a time window: 1, 5, 10, 15 or 30 days. The default is 30. It app
 
 ### Linear
 
-With Linear, sales, leads and revenue can be fractional, because credit is shared.
+Linear splits each conversion equally across every ad click in the visitor's journey before they converted. With three clicks, each one gets a third of the sale, lead or booking and a third of the revenue.
 
-Linear is off until you turn it on. The first time you select it, Roaspy asks you to confirm **Enable Linear Attribution Mode**. Syncing your past data can take up to an hour.
+Because credit is shared, sales, leads and revenue can be fractional. Add up the shares across all ads and you get the real totals.
 
-You can date Linear results by the **Sale Event** or the **Click Event**. Linear isn't available on the **Creatives** page.
+Only clicks that can take credit are counted. By default that's paid ad clicks. If you turn on [Attribute UTM-tagged visits](#credit-for-utm-tagged-visits), UTM-tagged visits share the credit too.
+
+Linear is off until you turn it on. The first time you select it, Roaspy asks you to confirm **Enable Linear Attribution Mode**. Syncing your past data can take up to an hour. Until then, Linear reports are incomplete.
+
+Linear isn't available on the **Creatives** page.
+
+#### Sale Event or Click Event
+
+Linear has two options. Hover **Linear** in the toolbar and pick one. The toolbar then shows, for example, **Linear (Sale Event)**.
+
+| Option | Credit lands on |
+| --- | --- |
+| **Sale Event** (default) | The date of the sale, lead or booking. Every share counts on that day. |
+| **Click Event** | The date of each click. Each share counts on the day its ad was clicked. |
+
+The option only changes which date range the credit falls into. The split is the same.
+
+Take the example above. The Meta click is on Monday, the Google click on Wednesday and the $300 sale on Thursday. You view a report for Monday to Wednesday.
+
+| Option | Meta | Google |
+| --- | --- | --- |
+| Sale Event | — | — |
+| Click Event | $150, 0.5 sales | $150, 0.5 sales |
+
+With **Sale Event**, the sale happened on Thursday, outside the range, so nothing shows. With **Click Event**, both clicks are inside the range, so both shares show.
+
+Use **Sale Event** to match your revenue to the sales you actually made in a period. Use **Click Event** to judge the ads you ran in a period, even if their sales came later.
 
 ## Which model to use
 

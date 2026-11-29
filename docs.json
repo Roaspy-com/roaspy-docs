@@ -10,9 +10,9 @@
   },
   "favicon": "/favicon.ico",
   "logo": {
-    "light": "/logo/light.png",
-    "dark": "/logo/dark.png",
-    "href": "https://roaspy.com"
+    "light": "/logo/light-docs.png",
+    "dark": "/logo/dark-docs.png",
+    "href": "https://docs.roaspy.com"
   },
   "api": {
     "playground": {
