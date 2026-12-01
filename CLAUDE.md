@@ -11,7 +11,7 @@ Never put these in the docs:
 - real keys, tokens, customer names, emails, business IDs or other customer data. Use obvious placeholders like `YOUR_API_KEY`
 - internal limits, rate limits, retry logic or model settings, unless the UI or API shows them to the customer
 - code-level detail such as ADRs, internal comments or how a feature is built. Describe what the customer sees and does
-- features only on feature branches or `develop`. Exception: the user can approve one as **Coming soon**, with `tag: "Coming soon"` in the frontmatter and a `<Note>` at the top, as on `analytics/annie.mdx`
+- features only on feature branches or `develop`. Exception: the user can approve one as **Coming soon**, with `tag: "Coming soon"` in the frontmatter and a `<Note>` at the top, as on `analytics/anne.mdx`
 
 Read code from `origin/main`. Local checkouts are often on feature branches.
 

@@ -22,7 +22,7 @@
 - "Contact" for an identified person; the dashboard page is **Leads**.
 - "Tracking script" (the UI also says "Tracking Pixel"); "custom tracking domain" for the CNAME subdomain.
 - "Captured Email" = typed but not submitted; "lead" = opt-in.
-- Annie = the in-app AI assistant.
+- Anne = the in-app AI assistant.
 
 ## Style preferences
 
