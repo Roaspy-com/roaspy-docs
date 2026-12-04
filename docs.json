@@ -117,10 +117,12 @@
             "group": "Stores and checkouts",
             "pages": [
               "integrations/shopify",
+              "integrations/wix",
               "integrations/woocommerce",
               "integrations/samcart",
               "integrations/thrivecart",
               "integrations/plug-and-pay",
+              "integrations/paykickstart",
               "integrations/rafflex"
             ]
           },

@@ -1,0 +1,49 @@
+---
+title: "PayKickstart"
+description: "Send PayKickstart sales, subscription payments and refunds to Roaspy."
+keywords: ["paykickstart", "checkout", "subscriptions", "ipn"]
+tag: "Beta"
+---
+
+Send PayKickstart sales, subscription payments and refunds to Roaspy. Roaspy credits each one to the ad that brought the person in.
+
+## Before you start
+
+- Your PayKickstart API key. In PayKickstart, go to **Configure** > **Platform Settings** and hover over the **API Key** field to see it. PayKickstart only shows API keys on its Growth and Scale plans.
+- The [Roaspy tracking script](/tracking/install-tracking-script) on your site, so Roaspy knows which ad each person clicked.
+
+## Connect PayKickstart
+
+<Steps>
+  <Step title="Create the integration">
+    Go to **Settings** > **Integrations** > **PayKickstart** and click **Create new integration**. Enter a name and your PayKickstart **API Key**, then click **Submit**. Roaspy copies the webhook URL to your clipboard. You can copy it again from the **Webhook URL** column.
+  </Step>
+  <Step title="Add the IPN URL to each product in PayKickstart">
+    PayKickstart sends events per product. For each product you sell, open its settings with the pencil icon, go to the **IPN Integration** tab and click **+ Add IPN Integration**. Paste the Roaspy URL, set it to fire on all events, and click **Save**.
+  </Step>
+  <Step title="Send a test event">
+    Make a test purchase. The status changes from **Waiting for event** to **Connected** when the first event arrives.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the webhook URL like a password. Anyone with it can send data to your business. If it leaks, delete the integration and create a new one.
+</Warning>
+
+## What Roaspy receives
+
+| PayKickstart event | In Roaspy |
+| --- | --- |
+| Sale | A purchase |
+| Subscription payment | A purchase |
+| Refund | The purchase is marked refunded |
+
+Roaspy records each purchase in the currency PayKickstart sends and converts it to your business currency.
+
+## Matching to visitors
+
+Roaspy matches each purchase by the buyer's email. For the sale to be credited to an ad, the person must have given the same email on a page with the tracking script.
+
+<Warning>
+  If you also connect the payment processor behind PayKickstart, such as Stripe, the same sale can be recorded twice. Connect only one. See [Avoid counting sales twice](/integrations/overview#avoid-counting-sales-twice).
+</Warning>

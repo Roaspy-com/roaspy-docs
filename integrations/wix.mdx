@@ -1,0 +1,76 @@
+---
+title: "Wix"
+description: "Send Wix orders, bookings and form submissions to Roaspy."
+keywords: ["wix", "wix stores", "wix bookings", "wix forms", "ecommerce", "website builder"]
+tag: "Beta"
+---
+
+<Note>
+  The Wix integration is in beta. If anything looks off, [contact support](mailto:team@roaspy.com).
+</Note>
+
+The Wix integration installs the Roaspy app on your Wix site. It sends the site's orders, refunds, bookings and form submissions to Roaspy.
+
+## Connect Wix
+
+You need the **Owner** or **Admin** role on the Roaspy business.
+
+<Tabs>
+  <Tab title="From Roaspy">
+    <Steps>
+      <Step title="Start the connection">
+        Go to **Settings** > **Integrations** > **Wix** and click **Connect Integration**.
+      </Step>
+      <Step title="Name the integration">
+        Enter an **Integration name**, for example `My Wix Store`, and submit.
+      </Step>
+      <Step title="Install the app">
+        A Wix window opens. Pick the site to connect and install the Roaspy app. The window closes and Roaspy shows **Successfully connected to Wix**.
+      </Step>
+    </Steps>
+
+    If nothing opens, allow pop-ups for Roaspy in your browser and try again.
+  </Tab>
+  <Tab title="From Wix">
+    <Steps>
+      <Step title="Open the Roaspy app in Wix">
+        In your Wix dashboard, open the Roaspy app page and click **Connect to Roaspy**.
+      </Step>
+      <Step title="Pick a business">
+        Roaspy opens in a new tab. Sign in if asked, then choose the **Business** and an **Integration name**.
+      </Step>
+      <Step title="Connect">
+        Click **Connect**. Nothing is connected until you do.
+      </Step>
+    </Steps>
+
+    If you see **This link has expired**, go back to the Roaspy page in your Wix dashboard and click **Connect to Roaspy** again.
+  </Tab>
+</Tabs>
+
+To connect more than one Wix site, click **Connect another Wix site** and repeat the steps for each site.
+
+## What Roaspy receives
+
+| Wix event | In Roaspy |
+| --- | --- |
+| Order created or payment status changed | A purchase, with line items. Paid orders count as sales; unpaid and pending orders show as pending |
+| Order fully refunded | The purchase is marked refunded |
+| Booking created | A booking and a **Booked** event |
+| Booking rescheduled | The booking's time is updated |
+| Booking canceled | The booking is marked cancelled |
+| Form submitted | A form response |
+
+Partial refunds don't change the purchase. Only a full refund marks it refunded.
+
+Form submissions need an email field. Submissions without an email are skipped.
+
+Roaspy matches each order, booking and form response to a contact by email first, then phone. Install the [tracking script](/tracking/install-tracking-script) on your Wix site too, so sales can be credited to the ads that drove them.
+
+## Install the tracking script on Wix
+
+In your Wix dashboard, go to **Settings** > **Custom code**, click **Add Custom Code**, paste the snippet, and place it in the **Head** on all pages.
+
+## Avoid counting sales twice
+
+If your Wix checkout uses a payment processor you've also connected to Roaspy, such as Stripe or PayPal, the same sale can be recorded twice. Roaspy shows **Possible duplicate sales tracking** when this might happen. Connect only one source for each sale.
